@@ -132,7 +132,9 @@ mtk_w32(struct mtk_eth *eth, u32 val, u32 reg)
  * packet, mirroring Ralink's PpeTxHandler().
  *
  * The tag keeps the MTK_RXD4_* bit layout (FOE_ENTRY, CPU_REASON, ALG) and
- * uses the 3 otherwise reserved bits [21..19] as a validity magic.
+ * uses bits [21..19] (the RXD4 SRC_PORT field, unused after the copy) as a
+ * validity magic: OR-ing 0x5 there yields bits[21..19]==5 for any source
+ * port 0..5, which mtk_offload_cb_valid() checks.
  */
 #define MTK_FOE_CB_OFFSET			44
 #define MTK_FOE_CB_MAGIC			0x5

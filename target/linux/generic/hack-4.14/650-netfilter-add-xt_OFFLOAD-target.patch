@@ -172,21 +172,25 @@ index 00000000..2dbf50b5
 +			  const struct nf_hook_state *state)
 +{
 +#ifdef CONFIG_SOC_MT7620
-+	/* MT7620 Variant 2: the PPE sample packets (CPU reason 0x0f/0x0e)
-+	 * carry the FOE slot index in skb->cb.  Do not swallow them in the
-+	 * software fast-path - they must reach the driver's POSTROUTING
-+	 * bind hook, otherwise the flow is never bound in hardware. */
++	/* MT7620 Variant 2: the PPE rate-reach sample packets (CPU reason
++	 * 0x0f) carry a FOE bind hint in skb->cb[44..47].  Do not swallow
++	 * them in the software fast-path - they must reach the driver's
++	 * TX-path bind hook, otherwise the flow is never bound in hardware. */
 +#define MTK_HNAT_CB_OFFSET	44
 +	/*
-+	 * The driver stores the magic as a little-endian word, so the
-+	 * bytes on the wire are 0x48 0x4b 0x54 0x4d.  Match them one by
-+	 * one: a GCC MIPS build folds a type-punned 32-bit read from a
-+	 * not-yet-written skb->cb into a constant and drops the check.
++	 * The driver writes a little-endian u32 into skb->cb[44..47]:
++	 * (rxd4 & (FOE_ENTRY | CPU_REASON | ALG)) | (0x5 << 19).  The
++	 * magic lives in bits [21..19] == 5 (the RXD4 SRC_PORT field, a
++	 * pragmatic validity marker), reason 0x0f in bits [18..14].
++	 * Reassemble the word bytewise and validate it exactly like
++	 * mtk_offload_cb_valid().  A zero word means no bind hint.
 +	 */
-+	if (skb->cb[MTK_HNAT_CB_OFFSET + 0] == 0x48 &&
-+	    skb->cb[MTK_HNAT_CB_OFFSET + 1] == 0x4b &&
-+	    skb->cb[MTK_HNAT_CB_OFFSET + 2] == 0x54 &&
-+	    skb->cb[MTK_HNAT_CB_OFFSET + 3] == 0x4d)
++	u32 tag = (u32)skb->cb[MTK_HNAT_CB_OFFSET + 0] |
++		  ((u32)skb->cb[MTK_HNAT_CB_OFFSET + 1] << 8) |
++		  ((u32)skb->cb[MTK_HNAT_CB_OFFSET + 2] << 16) |
++		  ((u32)skb->cb[MTK_HNAT_CB_OFFSET + 3] << 24);
++	if ((((tag >> 19) & 0x7) == 0x5) &&
++	    (((tag >> 14) & 0x1f) == 0x0f))
 +		return NF_ACCEPT;
 +#endif
 +	switch (skb->protocol) {
