@@ -46,7 +46,7 @@ u32 sdk_bind_skip_state_cnt;
 u32 sdk_bind_skip_alg_cnt;
 u32 sdk_bind_fail_cnt;
 u32 last_tag_alg_val;
-u32 sdk_bind_enabled;
+u32 sdk_bind_enabled = 1;
 u32 sdk_bind_alg_enforce;
 
 static struct mtk_eth *sdk_eth;
