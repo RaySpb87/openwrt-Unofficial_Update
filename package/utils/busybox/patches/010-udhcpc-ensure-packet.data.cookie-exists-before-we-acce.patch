@@ -1,0 +1,54 @@
+From fd1972099f28636b5deea200022b528f3a0bd523 Mon Sep 17 00:00:00 2001
+From: Denys Vlasenko <vda.linux@googlemail.com>
+Date: Mon, 21 Sep 2026 12:15:19 +0200
+Subject: [PATCH] udhcpc: ensure packet.data.cookie exists before we access it
+
+function                                             old     new   delta
+d4_recv_raw_packet                                   497     500      +3
+
+Signed-off-by: Denys Vlasenko <vda.linux@googlemail.com>
+---
+Backported to busybox 1.30.1 (OpenWrt 19.07 fork) as part of the
+CVE-2026-88833 fix set (see also patch 011).
+
+Adaptations for 1.30.1 (semantics unchanged):
+  - the function is named udhcp_recv_raw_packet() here (upstream renamed
+    it to d4_recv_raw_packet() later);
+  - logging uses log1() instead of log1s();
+  - inet_cksum() is called with a (uint16_t *) pointer and an explicit
+    length;
+  - the "bad UDP checksum" message text is the 1.30.1 one.
+
+Upstream commit:
+https://git.busybox.net/busybox/commit/?id=fd1972099f28636b5deea200022b528f3a0bd523
+OpenWrt 25.12.7 reference: commit b8e9f5fbd877 ("busybox: backport udhcpc,
+nslookup, tar and awk fixes"), patch 010 there.
+---
+ networking/udhcp/dhcpc.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+--- a/networking/udhcp/dhcpc.c
++++ b/networking/udhcp/dhcpc.c
+@@ -908,7 +908,12 @@
+ 		break;
+ 	}
+ 
+-	if (bytes < (int) (sizeof(packet.ip) + sizeof(packet.udp))) {
++	if (bytes < (int) (
++			sizeof(packet.ip) + sizeof(packet.udp)
++			+ offsetof(struct dhcp_packet, options)
++			/* DHCP requires option 255 is always present, IOW: at least one byte in options[]: */
++			+ 1
++	)) {
+ 		log1("packet is too short, ignoring");
+ 		return -2;
+ 	}
+@@ -962,7 +967,7 @@
+ 	packet.ip.tot_len = packet.udp.len; /* yes, this is needed */
+ 	check = packet.udp.check;
+ 	packet.udp.check = 0;
+-	if (check && check != inet_cksum((uint16_t *)&packet, bytes)) {
++	if (check != 0 && check != inet_cksum((uint16_t *)&packet, bytes)) {
+ 		log1("packet with bad UDP checksum received, ignoring");
+ 		return -2;
+ 	}
