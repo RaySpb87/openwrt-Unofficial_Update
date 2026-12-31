@@ -8,14 +8,14 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=dropbear
-PKG_VERSION:=2024.85
+PKG_VERSION:=2026.95
 PKG_RELEASE:=1
 
 PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tar.bz2
 PKG_SOURCE_URL:= \
 	https://matt.ucc.asn.au/dropbear/releases/ \
 	https://dropbear.nl/mirror/releases/
-PKG_HASH:=86b036c433a69d89ce51ebae335d65c47738ccf90d13e5eb0fea832e556da502
+PKG_HASH:=931b8ed5e8f5493951af656bf0e52164e7cc49a073f8942fabb580472680ad36
 
 PKG_LICENSE:=MIT
 PKG_LICENSE_FILES:=LICENSE libtomcrypt/LICENSE libtommath/LICENSE
@@ -34,6 +34,7 @@ PKG_CONFIG_DEPENDS:= \
 	CONFIG_DROPBEAR_UTMP CONFIG_DROPBEAR_PUTUTLINE \
 	CONFIG_DROPBEAR_DBCLIENT CONFIG_DROPBEAR_SCP CONFIG_DROPBEAR_ASKPASS \
 	CONFIG_DROPBEAR_DBCLIENT_AGENTFORWARD CONFIG_DROPBEAR_AGENTFORWARD \
+	CONFIG_DROPBEAR_SNTRUP761 CONFIG_DROPBEAR_MLKEM768 \
 	CONFIG_DROPBEAR_MODERN_ONLY
 
 include $(INCLUDE_DIR)/package.mk
@@ -84,6 +85,21 @@ define Package/dropbearconvert
   DEPENDS:= +DROPBEAR_ZLIB:zlib
 endef
 
+# Note: dropbear 2026.95 requires autoconf >= 2.70 to regenerate its
+# configure script (AC_PREREQ), but the 19.07 host provides 2.69, so
+# autoreconf silently fails and the pre-generated configure from the
+# tarball is used. Therefore patches 900/901 (which only touch
+# configure.ac) have no effect here, and we neutralise the bundled
+# hardening logic with runtime flags instead:
+#  --disable-harden  : skip dropbear's own -fPIE/-pie/-z now,-z relro/
+#                      -fstack-protector-strong/-D_FORTIFY_SOURCE=2 block
+#                      (OpenWrt's hardening.mk flags still apply; the
+#                      gcc-7.5 LTO+PIE combination on MIPS fails to link)
+#  LTM_CFLAGS=-Os    : same effect as patch 901 - bundled libtommath/
+#                      libtomcrypt are built with OpenWrt's -Os instead
+#                      of upstream's -O3 -funroll-loops default
+CONFIGURE_VARS += LTM_CFLAGS="-Os"
+
 CONFIGURE_ARGS += \
 	--disable-pam \
 	--enable-openpty \
@@ -97,7 +113,8 @@ CONFIGURE_ARGS += \
 	$(if $(CONFIG_DROPBEAR_PUTUTLINE),,--disable-pututline) \
 	--disable-pututxline \
 	$(if $(CONFIG_DROPBEAR_ZLIB),,--disable-zlib) \
-	--enable-bundled-libtom
+	--enable-bundled-libtom \
+	--disable-harden
 
 ##############################################################################
 #
@@ -108,8 +125,8 @@ CONFIGURE_ARGS += \
 
 # adjust allowed shell list (if getusershell(3) is missing):
 # - COMPAT_USER_SHELLS
-# remove protocol idented software version number:
-# - LOCAL_IDENT
+# remove protocol ident software version number:
+# - IDENT_VERSION_PART
 # disable legacy/unsafe methods and unused functionality:
 # - DROPBEAR_CLI_NETCAT
 # - DROPBEAR_DSS
@@ -117,7 +134,7 @@ CONFIGURE_ARGS += \
 # - DROPBEAR_DH_GROUP14_SHA1
 # - DROPBEAR_SHA1_HMAC
 DB_OPT_COMMON = \
-	!!LOCAL_IDENT,"SSH-2.0-dropbear" \
+	IDENT_VERSION_PART,"" \
 	COMPAT_USER_SHELLS,"/bin/ash","/bin/sh" \
 	DEFAULT_PATH,"$(TARGET_INIT_PATH)" \
 	DEFAULT_ROOT_PATH,"$(TARGET_INIT_PATH)" \
@@ -135,11 +152,19 @@ DB_OPT_COMMON = \
 #
 #   option := (config) ? enabled : disabled
 #
+# Note: since 2026.95 most options are defined in src/default_options.h
+# (wrapped with #ifndef guards via generated default_options_guard.h),
+# so plain "add" via localoptions.h is enough for them; "!!" replace is
+# only needed for symbols defined unconditionally in src/sysoptions.h.
+#
+# DROPBEAR_RSA_SHA1 is not set anymore: since 2026.95 it defaults to 0
+# (legacy ssh-rsa/SHA-1 signatures disabled upstream).
+#
 ##############################################################################
 
 DB_OPT_CONFIG = \
-	!!DROPBEAR_ECC_384,CONFIG_DROPBEAR_ECC_FULL,1,0 \
-	!!DROPBEAR_ECC_521,CONFIG_DROPBEAR_ECC_FULL,1,0 \
+	DROPBEAR_ECC_384,CONFIG_DROPBEAR_ECC_FULL,1,0 \
+	DROPBEAR_ECC_521,CONFIG_DROPBEAR_ECC_FULL,1,0 \
 	DROPBEAR_CURVE25519,CONFIG_DROPBEAR_CURVE25519,1,0 \
 	DROPBEAR_CHACHA20POLY1305,CONFIG_DROPBEAR_CHACHA20POLY1305,1,0 \
 	DROPBEAR_ED25519,CONFIG_DROPBEAR_ED25519,1,0 \
@@ -151,11 +176,12 @@ DB_OPT_CONFIG = \
 	DROPBEAR_CLI_ASKPASS_HELPER,CONFIG_DROPBEAR_ASKPASS,1,0 \
 	DROPBEAR_CLI_AGENTFWD,CONFIG_DROPBEAR_DBCLIENT_AGENTFORWARD,1,0 \
 	DROPBEAR_SVR_AGENTFWD,CONFIG_DROPBEAR_AGENTFORWARD,1,0 \
+	DROPBEAR_SNTRUP761,CONFIG_DROPBEAR_SNTRUP761,1,0 \
+	DROPBEAR_MLKEM768,CONFIG_DROPBEAR_MLKEM768,1,0 \
 	DROPBEAR_AES128,CONFIG_DROPBEAR_MODERN_ONLY,0,1 \
 	DROPBEAR_AES256,CONFIG_DROPBEAR_MODERN_ONLY,0,1 \
 	DROPBEAR_ENABLE_CTR_MODE,CONFIG_DROPBEAR_MODERN_ONLY,0,1 \
 	DROPBEAR_RSA,CONFIG_DROPBEAR_MODERN_ONLY,0,1 \
-	DROPBEAR_RSA_SHA1,CONFIG_DROPBEAR_MODERN_ONLY,0,1 \
 
 
 TARGET_CFLAGS += -DARGTYPE=3 -ffunction-sections -fdata-sections -flto

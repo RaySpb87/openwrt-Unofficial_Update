@@ -10,6 +10,34 @@ config DROPBEAR_CURVE25519
 
 		Increases binary size by about 4 kB (MIPS).
 
+config DROPBEAR_SNTRUP761
+	bool "sntrup761x25519-sha512 [POST-QUANTUM]"
+	help
+		This enables the following key exchange algorithm:
+		  sntrup761x25519-sha512
+
+		Post-quantum key exchange can protect against
+		harvest-now-decrypt-later style attacks.
+
+		Increases binary size (measure on target).
+
+		Default: disabled to keep the binary small. Note:
+		OpenWrt 25.12 enables this by default on devices
+		with enough flash.
+
+config DROPBEAR_MLKEM768
+	bool "mlkem768x25519-sha256 [POST-QUANTUM]"
+	help
+		This enables the following key exchange algorithm:
+		  mlkem768x25519-sha256
+
+		Post-quantum key encapsulation can protect against
+		harvest-now-decrypt-later style attacks.
+
+		Increases binary size (measure on target).
+
+		Default: disabled to keep the binary small.
+
 config DROPBEAR_ECC
 	bool "Elliptic curve cryptography (ECC)"
 	help
