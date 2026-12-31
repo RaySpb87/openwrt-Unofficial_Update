@@ -1,0 +1,50 @@
+From 50e46cd3ba86df4379e9d57f4f87c4fa72b3fdfa Mon Sep 17 00:00:00 2001
+From: Felix Fietkau <nbd@nbd.name>
+Date: Tue, 7 Jul 2026 20:02:59 +0200
+Subject: ustream-ssl: stop connect attempts after the stream was closed
+
+When a notify_verify_error callback aborts connection setup by setting
+the eof member, the stream stays in the not-connected state. Every
+subsequent read, write or poll event then re-entered
+__ustream_ssl_connect() on the already established session, which
+re-ran certificate verification and invoked notify_verify_error again
+for each event until the application finished tearing the connection
+down. Skip connection attempts once the stream has been closed.
+
+Signed-off-by: Felix Fietkau <nbd@nbd.name>
+---
+Backported to ustream-ssl 2023-02-25 (OpenWrt 19.07 fork) as part of the
+OpenWrt 25.12.7 security backport series.
+
+Upstream advisory: GHSA-w2jm-pvcf-5gwp (Moderate, CVSS 5.9, CWE-295/297)
+- ustream-ssl: HTTP request and credentials sent to a server whose
+  certificate does not match the host name. Incomplete fix of
+  CVE-2019-5101/CVE-2019-5102 (TALOS-2019-0893): uclient rejects a peer
+  with a mismatching certificate name from .notify_connected by setting
+  .eof, but ustream_ssl_check_conn() flushes the write queue
+  unconditionally, so everything queued before the handshake reaches
+  the rejected peer. The defect exists since ustream-ssl 14fa00e3fe1c
+  ("Write pending data after connecting", 2014), so this fork
+  (2023-02-25, 498f6e26) is affected.
+
+Source: upstream commit 50e46cd3ba86df4379e9d57f4f87c4fa72b3fdfa
+("ustream-ssl: stop connect attempts after the stream was closed"),
+shipped in OpenWrt 25.12.7 via openwrt/openwrt@7f9fa5fa0fb6 (PR #27564)
+as package patch 001. Dependency of patch 002: its .eof check prevents
+another connect attempt once .connected was cleared.
+
+Adaptation notes: applies verbatim to this fork's 2023-02-25 source
+(patch -p1, no fuzz); no code adaptation needed. ustream-ssl.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+--- a/ustream-ssl.c
++++ b/ustream-ssl.c
+@@ -36,7 +36,7 @@ static void ustream_ssl_error_cb(struct
+ 
+ static void ustream_ssl_check_conn(struct ustream_ssl *us)
+ {
+-	if (us->connected || us->error)
++	if (us->connected || us->error || us->stream.eof)
+ 		return;
+ 
+ 	if (__ustream_ssl_connect(us) == U_SSL_OK) {
