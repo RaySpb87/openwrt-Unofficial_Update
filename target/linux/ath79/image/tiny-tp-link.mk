@@ -245,6 +245,26 @@ define Device/tplink_tl-wr743nd-v1
 endef
 TARGET_DEVICES += tplink_tl-wr743nd-v1
 
+define Device/tplink_tl-wr743nd-v1-cr-8m
+  $(Device/tplink-8m)
+  ATH_SOC := ar7240
+  DEVICE_TITLE := TP-Link TL-WR743ND v1 custom ROM (8MB flash)
+  TPLINK_HWID := 0x07430001
+  SUPPORTED_DEVICES += tplink,tl-wr743nd-v1 tl-wr741nd
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wr743nd-v1-cr-8m
+
+define Device/tplink_tl-wr743nd-v1-cr-16m
+  $(Device/tplink-16m)
+  ATH_SOC := ar7240
+  DEVICE_TITLE := TP-Link TL-WR743ND v1 custom ROM (16MB flash)
+  TPLINK_HWID := 0x07430001
+  SUPPORTED_DEVICES += tplink,tl-wr743nd-v1 tl-wr741nd
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wr743nd-v1-cr-16m
+
 define Device/tplink_tl-wr802n-v1
   $(Device/tplink-4mlzma)
   ATH_SOC := qca9533
