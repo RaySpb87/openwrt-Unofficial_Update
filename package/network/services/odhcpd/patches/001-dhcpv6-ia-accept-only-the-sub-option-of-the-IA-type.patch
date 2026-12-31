@@ -1,0 +1,83 @@
+From 6c78559921c60dffc44e5bdda49fb0acb8e23e39 Mon Sep 17 00:00:00 2001
+From: Duc Anh Luu <luuducanh05051995@gmail.com>
+Date: Sat, 24 Oct 2026 16:28:20 +0700
+Subject: [PATCH] dhcpv6-ia: accept only the sub-option of the IA type
+
+build_ia() and dhcpv6_ia_on_link() accept IA_PREFIX and IA_ADDR
+sub-options in either IA type, but pick the structure layout from the
+parent IA type. An IA_ADDR (28 bytes) inside an IA_PD is read as a
+29-byte dhcpv6_ia_prefix, so the 16-byte memcmp() of ia_p->addr reads
+one byte past the option and, if it is the last option, past the
+datagram. A 62-byte multicast Rebind is enough; with the IA_PD ending
+exactly at the 8192-byte receive buffer the read leaves data_buf in
+odhcpd_receive_packets(). The comparison result decides whether the
+address is echoed back with zero lifetimes, so the client can observe
+whether the out-of-bounds byte is zero.
+
+Only accept the sub-option type that belongs to the IA (IA_PREFIX in
+IA_PD, IA_ADDR in IA_NA), as RFC 8415 sections 21.4 and 21.21 require.
+
+Found with libFuzzer + AddressSanitizer, reproduced against the daemon.
+
+Signed-off-by: Duc Anh Luu <luuducanh05051995@gmail.com>
+[split from a combined fix, reworded the subject]
+Link: https://github.com/openwrt/odhcpd/pull/428
+Signed-off-by: John Crispin <john@phrozen.org>
+(cherry picked from commit 6828041a914fcc9ef14b536c09898354d854c253)
+Link: https://github.com/openwrt/odhcpd/pull/472
+Signed-off-by: Hauke Mehrtens <hauke@hauke-m.de>
+---
+Backported to odhcpd 2020-05-03 (OpenWrt 19.07 fork) as part of the
+OpenWrt 25.12.7 security backport series.
+
+Upstream advisory: GHSA-87q4-p8hw-cwp8 (Low, CVSS 3.1) - one-byte
+out-of-bounds read when an IA_PD in a DHCPv6 message contains an
+IA_ADDR sub-option. The bug exists since the initial odhcpd commit
+(8b19de6, October 2013), so this fork is affected.
+
+Source: upstream commit 6828041a914fcc9ef14b536c09898354d854c253
+("dhcpv6-ia: accept only the sub-option of the IA type"), taken as
+cherry-pick 6c78559921c60dffc44e5bdda49fb0acb8e23e39 from the odhcpd
+openwrt-25.12 branch; shipped in OpenWrt 25.12.7 via
+openwrt/openwrt@05543b3ae57272f627ed40311f4dd1cf63a6f25d.
+
+Adaptation notes: the 2020-05-03 source has no DHCPV6_OPT_HDR_SIZE
+macro, so the literal 4 used by the surrounding code is kept. Both
+vulnerable sites (build_ia() and dhcpv6_ia_on_link()) exist verbatim
+in this fork; the two further sub-option filters in
+dhcpv6_ia_handle_IAs() are already type-specific (inside is_pd/is_na
+branches) and need no change.
+
+---
+ src/dhcpv6-ia.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/src/dhcpv6-ia.c b/src/dhcpv6-ia.c
+--- a/src/dhcpv6-ia.c
++++ b/src/dhcpv6-ia.c
+@@ -921,8 +921,9 @@ static size_t build_ia(uint8_t *buf, size_t buflen, uint16_t status,
+ 			struct dhcpv6_ia_addr *ia_a = (struct dhcpv6_ia_addr *)&odata[-4];
+ 			bool found = false;
+ 
+-			if ((otype != DHCPV6_OPT_IA_PREFIX || olen < sizeof(*ia_p) - 4) &&
+-					(otype != DHCPV6_OPT_IA_ADDR || olen < sizeof(*ia_a) - 4))
++			if (ia->type == htons(DHCPV6_OPT_IA_PD) ?
++				(otype != DHCPV6_OPT_IA_PREFIX || olen < sizeof(*ia_p) - 4) :
++				(otype != DHCPV6_OPT_IA_ADDR || olen < sizeof(*ia_a) - 4))
+ 				continue;
+ 
+ 			if (a) {
+@@ -1083,8 +1084,9 @@ static bool dhcpv6_ia_on_link(const struct dhcpv6_ia_hdr *ia, struct dhcp_assign
+ 		struct dhcpv6_ia_prefix *p = (struct dhcpv6_ia_prefix *)&odata[-4];
+ 		struct dhcpv6_ia_addr *n = (struct dhcpv6_ia_addr *)&odata[-4];
+ 
+-		if ((otype != DHCPV6_OPT_IA_PREFIX || olen < sizeof(*p) - 4) &&
+-				(otype != DHCPV6_OPT_IA_ADDR || olen < sizeof(*n) - 4))
++		if (ia->type == htons(DHCPV6_OPT_IA_PD) ?
++			(otype != DHCPV6_OPT_IA_PREFIX || olen < sizeof(*p) - 4) :
++			(otype != DHCPV6_OPT_IA_ADDR || olen < sizeof(*n) - 4))
+ 			continue;
+ 
+ 		onlink = false;
+-- 
+2.43.0
