@@ -13,10 +13,16 @@ PKG_VERSION:=2023.04
 PKG_RELEASE:=1
 
 PKG_SOURCE:=$(PKG_DISTNAME)-$(PKG_VERSION).tar.bz2
+# The former sources are dead: ftp.denx.de / https://ftp.denx.de are being
+# decommissioned (the u-boot project moved off denx infrastructure) and
+# mirror.cyberbits.eu no longer resolves/serves, so each one stalls the build
+# for minutes (curl --connect-timeout 20 --retry 5) before giving up.
+# Use the u-boot project's new official GitLab release mirror instead; it
+# serves the very same tarball (identical sha256, see PKG_HASH below).
+# download.pl additionally appends sources.cdn.openwrt.org /
+# sources.openwrt.org (which also carry this file) as a further fallback.
 PKG_SOURCE_URL:= \
-    https://ftp.denx.de/pub/u-boot \
-    https://mirror.cyberbits.eu/u-boot \
-    ftp://ftp.denx.de/pub/u-boot
+    https://git.u-boot-project.org/u-boot/u-boot/-/releases/v$(PKG_VERSION)/downloads
 PKG_HASH:=e31cac91545ff41b71cec5d8c22afd695645cd6e2a442ccdacacd60534069341
 PKG_SOURCE_SUBDIR:=$(PKG_DISTNAME)-$(PKG_VERSION)
 PKG_BUILD_DIR:=$(BUILD_DIR)/$(PKG_DISTNAME)-$(PKG_VERSION)
