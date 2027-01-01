@@ -1,4 +1,10 @@
-src-git packages https://git.openwrt.org/feed/packages.git^e59d9ef823bcb581e3939789b4eaeaf900b79759
-src-git luci https://git.openwrt.org/project/luci.git^7ce34fe1a53db10bb9dd0223467f5bb71a29a659
-src-git routing https://git.openwrt.org/feed/routing.git^4a06b031dc16628c9b8351ac297ecdbc92695dc2
-src-git telephony https://git.openwrt.org/feed/telephony.git^98c8a5aa4624312ed758e2e2b6d4039050a1649d
+# Фиды OpenWrt 23.05. Источник — официальные зеркала проекта OpenWrt на GitHub
+# (github.com/openwrt/*), которые автоматически синхронизируются с git.openwrt.org.
+# URL заменены в связи с недоступностью git.openwrt.org.
+# Суффикс ^<sha> фиксирует состояние фидов на релизе 23.05.6 (воспроизводимость).
+# Исходный вариант с URL git.openwrt.org сохранён в истории git.
+
+src-git packages https://github.com/openwrt/packages.git^e59d9ef823bcb581e3939789b4eaeaf900b79759
+src-git luci https://github.com/openwrt/luci.git^7ce34fe1a53db10bb9dd0223467f5bb71a29a659
+src-git routing https://github.com/openwrt/routing.git^4a06b031dc16628c9b8351ac297ecdbc92695dc2
+src-git telephony https://github.com/openwrt/telephony.git^98c8a5aa4624312ed758e2e2b6d4039050a1649d
