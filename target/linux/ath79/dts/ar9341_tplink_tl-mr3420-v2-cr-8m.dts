@@ -1,0 +1,26 @@
+// SPDX-License-Identifier: GPL-2.0-or-later OR MIT
+
+#include "ar9341_tplink_tl-mr3420-v2.dtsi"
+
+/ {
+	model = "TP-Link TL-MR3420 v2 (custom ROM, 8MB flash)";
+	compatible = "tplink,tl-mr3420-v2", "qca,ar9341";
+};
+
+/delete-node/ &art;
+
+&spi {
+	flash@0 {
+		partitions {
+			partition@20000 {
+				reg = <0x20000 0x7d0000>;
+			};
+
+			art: partition@7f0000 {
+				reg = <0x7f0000 0x10000>;
+				label = "art";
+				read-only;
+			};
+		};
+	};
+};

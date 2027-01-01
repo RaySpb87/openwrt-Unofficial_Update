@@ -1,0 +1,26 @@
+// SPDX-License-Identifier: GPL-2.0-or-later OR MIT
+
+#include "qca9533_tplink_tl-wa801nd.dtsi"
+
+/ {
+	model = "TP-Link TL-WA801ND v4 (custom ROM, 16MB flash)";
+	compatible = "tplink,tl-wa801nd-v4", "qca,qca9533";
+};
+
+/delete-node/ &art;
+
+&spi {
+	flash@0 {
+		partitions {
+			partition@20000 {
+				reg = <0x20000 0xfd0000>;
+			};
+
+			art: partition@ff0000 {
+				reg = <0xff0000 0x10000>;
+				label = "art";
+				read-only;
+			};
+		};
+	};
+};

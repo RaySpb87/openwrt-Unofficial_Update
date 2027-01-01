@@ -1,0 +1,26 @@
+// SPDX-License-Identifier: GPL-2.0-or-later OR MIT
+
+#include "qca9558_tplink_tl-wr941n-v7-cn.dtsi"
+
+/ {
+	model = "TP-Link TL-WR941N v7 (CN) (custom ROM, 8MB flash)";
+	compatible = "tplink,tl-wr941n-v7-cn", "qca,qca9558";
+};
+
+/delete-node/ &art;
+
+&spi {
+	flash@0 {
+		partitions {
+			partition@20000 {
+				reg = <0x20000 0x7d0000>;
+			};
+
+			art: partition@7f0000 {
+				reg = <0x7f0000 0x10000>;
+				label = "art";
+				read-only;
+			};
+		};
+	};
+};

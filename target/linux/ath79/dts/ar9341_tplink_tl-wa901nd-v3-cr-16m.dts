@@ -1,0 +1,26 @@
+// SPDX-License-Identifier: GPL-2.0-or-later OR MIT
+
+#include "ar9341_tplink_tl-wa901nd-v3.dtsi"
+
+/ {
+	model = "TP-Link TL-WA901ND v3 (custom ROM, 16MB flash)";
+	compatible = "tplink,tl-wa901nd-v3", "qca,ar9341";
+};
+
+/delete-node/ &art;
+
+&spi {
+	flash@0 {
+		partitions {
+			partition@20000 {
+				reg = <0x20000 0xfd0000>;
+			};
+
+			art: partition@ff0000 {
+				reg = <0xff0000 0x10000>;
+				label = "art";
+				read-only;
+			};
+		};
+	};
+};

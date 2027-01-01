@@ -1,0 +1,27 @@
+// SPDX-License-Identifier: GPL-2.0-only
+
+#include "ar9331_tplink_tl-mr3020-v1.dtsi"
+
+/ {
+	model = "TP-Link TL-MR3020 V1 (custom ROM, 16MB flash)";
+	compatible = "tplink,tl-mr3020-v1", "qca,ar9331";
+};
+
+/delete-node/ &art;
+/delete-node/ &config;
+
+&spi {
+	flash@0 {
+		partitions {
+			partition@20000 {
+				reg = <0x20000 0xfd0000>;
+			};
+
+			art: partition@ff0000 {
+				reg = <0xff0000 0x10000>;
+				label = "art";
+				read-only;
+			};
+		};
+	};
+};

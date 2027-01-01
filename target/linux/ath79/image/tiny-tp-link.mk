@@ -10,6 +10,30 @@ define Device/tplink_tl-mr10u
 endef
 TARGET_DEVICES += tplink_tl-mr10u
 
+define Device/tplink_tl-mr10u-cr-8m
+  $(Device/tplink-8mlzma)
+  SOC := ar9331
+  DEVICE_MODEL := TL-MR10U
+  DEVICE_VARIANT := (custom ROM, 8MB flash)
+  DEVICE_PACKAGES := kmod-usb-chipidea2
+  TPLINK_HWID := 0x00100101
+  SUPPORTED_DEVICES += tplink,tl-mr10u tl-mr10u
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-mr10u-cr-8m
+
+define Device/tplink_tl-mr10u-cr-16m
+  $(Device/tplink-16mlzma)
+  SOC := ar9331
+  DEVICE_MODEL := TL-MR10U
+  DEVICE_VARIANT := (custom ROM, 16MB flash)
+  DEVICE_PACKAGES := kmod-usb-chipidea2
+  TPLINK_HWID := 0x00100101
+  SUPPORTED_DEVICES += tplink,tl-mr10u tl-mr10u
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-mr10u-cr-16m
+
 define Device/tplink_tl-mr3020-v1
   $(Device/tplink-4mlzma)
   IMAGE_SIZE := 3840k
@@ -22,6 +46,30 @@ define Device/tplink_tl-mr3020-v1
 endef
 TARGET_DEVICES += tplink_tl-mr3020-v1
 
+define Device/tplink_tl-mr3020-v1-cr-8m
+  $(Device/tplink-8mlzma)
+  SOC := ar9331
+  DEVICE_MODEL := TL-MR3020
+  DEVICE_VARIANT := v1 (custom ROM, 8MB flash)
+  DEVICE_PACKAGES := kmod-usb-chipidea2 kmod-usb-ledtrig-usbport
+  TPLINK_HWID := 0x30200001
+  SUPPORTED_DEVICES += tplink,tl-mr3020-v1 tl-mr3020
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-mr3020-v1-cr-8m
+
+define Device/tplink_tl-mr3020-v1-cr-16m
+  $(Device/tplink-16mlzma)
+  SOC := ar9331
+  DEVICE_MODEL := TL-MR3020
+  DEVICE_VARIANT := v1 (custom ROM, 16MB flash)
+  DEVICE_PACKAGES := kmod-usb-chipidea2 kmod-usb-ledtrig-usbport
+  TPLINK_HWID := 0x30200001
+  SUPPORTED_DEVICES += tplink,tl-mr3020-v1 tl-mr3020
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-mr3020-v1-cr-16m
+
 define Device/tplink_tl-mr3040-v2
   $(Device/tplink-4mlzma)
   SOC := ar9331
@@ -32,6 +80,30 @@ define Device/tplink_tl-mr3040-v2
   SUPPORTED_DEVICES += tl-mr3040-v2
 endef
 TARGET_DEVICES += tplink_tl-mr3040-v2
+
+define Device/tplink_tl-mr3040-v2-cr-8m
+  $(Device/tplink-8mlzma)
+  SOC := ar9331
+  DEVICE_MODEL := TL-MR3040
+  DEVICE_VARIANT := v2 (custom ROM, 8MB flash)
+  DEVICE_PACKAGES := kmod-usb-chipidea2 kmod-usb-ledtrig-usbport
+  TPLINK_HWID := 0x30400002
+  SUPPORTED_DEVICES += tplink,tl-mr3040-v2 tl-mr3040-v2
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-mr3040-v2-cr-8m
+
+define Device/tplink_tl-mr3040-v2-cr-16m
+  $(Device/tplink-16mlzma)
+  SOC := ar9331
+  DEVICE_MODEL := TL-MR3040
+  DEVICE_VARIANT := v2 (custom ROM, 16MB flash)
+  DEVICE_PACKAGES := kmod-usb-chipidea2 kmod-usb-ledtrig-usbport
+  TPLINK_HWID := 0x30400002
+  SUPPORTED_DEVICES += tplink,tl-mr3040-v2 tl-mr3040-v2
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-mr3040-v2-cr-16m
 
 define Device/tplink_tl-mr3220-v1
   $(Device/tplink-4m)
@@ -44,6 +116,30 @@ define Device/tplink_tl-mr3220-v1
 endef
 TARGET_DEVICES += tplink_tl-mr3220-v1
 
+define Device/tplink_tl-mr3220-v1-cr-8m
+  $(Device/tplink-8m)
+  SOC := ar7241
+  DEVICE_MODEL := TL-MR3220
+  DEVICE_VARIANT := v1 (custom ROM, 8MB flash)
+  DEVICE_PACKAGES := kmod-usb2 kmod-usb-ledtrig-usbport
+  TPLINK_HWID := 0x32200001
+  SUPPORTED_DEVICES += tplink,tl-mr3220-v1 tl-mr3220
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-mr3220-v1-cr-8m
+
+define Device/tplink_tl-mr3220-v1-cr-16m
+  $(Device/tplink-16m)
+  SOC := ar7241
+  DEVICE_MODEL := TL-MR3220
+  DEVICE_VARIANT := v1 (custom ROM, 16MB flash)
+  DEVICE_PACKAGES := kmod-usb2 kmod-usb-ledtrig-usbport
+  TPLINK_HWID := 0x32200001
+  SUPPORTED_DEVICES += tplink,tl-mr3220-v1 tl-mr3220
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-mr3220-v1-cr-16m
+
 define Device/tplink_tl-mr3420-v1
   $(Device/tplink-4m)
   SOC := ar7241
@@ -54,6 +150,30 @@ define Device/tplink_tl-mr3420-v1
   SUPPORTED_DEVICES += tl-mr3420
 endef
 TARGET_DEVICES += tplink_tl-mr3420-v1
+
+define Device/tplink_tl-mr3420-v1-cr-8m
+  $(Device/tplink-8m)
+  SOC := ar7241
+  DEVICE_MODEL := TL-MR3420
+  DEVICE_VARIANT := v1 (custom ROM, 8MB flash)
+  DEVICE_PACKAGES := kmod-usb2 kmod-usb-ledtrig-usbport
+  TPLINK_HWID := 0x34200001
+  SUPPORTED_DEVICES += tplink,tl-mr3420-v1 tl-mr3420
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-mr3420-v1-cr-8m
+
+define Device/tplink_tl-mr3420-v1-cr-16m
+  $(Device/tplink-16m)
+  SOC := ar7241
+  DEVICE_MODEL := TL-MR3420
+  DEVICE_VARIANT := v1 (custom ROM, 16MB flash)
+  DEVICE_PACKAGES := kmod-usb2 kmod-usb-ledtrig-usbport
+  TPLINK_HWID := 0x34200001
+  SUPPORTED_DEVICES += tplink,tl-mr3420-v1 tl-mr3420
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-mr3420-v1-cr-16m
 
 define Device/tplink_tl-mr3420-v2
   $(Device/tplink-4mlzma)
@@ -66,6 +186,30 @@ define Device/tplink_tl-mr3420-v2
 endef
 TARGET_DEVICES += tplink_tl-mr3420-v2
 
+define Device/tplink_tl-mr3420-v2-cr-8m
+  $(Device/tplink-8mlzma)
+  SOC := ar9341
+  DEVICE_MODEL := TL-MR3420
+  DEVICE_VARIANT := v2 (custom ROM, 8MB flash)
+  DEVICE_PACKAGES := kmod-usb2 kmod-usb-ledtrig-usbport
+  TPLINK_HWID := 0x34200002
+  SUPPORTED_DEVICES += tplink,tl-mr3420-v2 tl-mr3420-v2
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-mr3420-v2-cr-8m
+
+define Device/tplink_tl-mr3420-v2-cr-16m
+  $(Device/tplink-16mlzma)
+  SOC := ar9341
+  DEVICE_MODEL := TL-MR3420
+  DEVICE_VARIANT := v2 (custom ROM, 16MB flash)
+  DEVICE_PACKAGES := kmod-usb2 kmod-usb-ledtrig-usbport
+  TPLINK_HWID := 0x34200002
+  SUPPORTED_DEVICES += tplink,tl-mr3420-v2 tl-mr3420-v2
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-mr3420-v2-cr-16m
+
 define Device/tplink_tl-mr3420-v3
   $(Device/tplink-4mlzma)
   SOC := qca9531
@@ -75,6 +219,30 @@ define Device/tplink_tl-mr3420-v3
   DEVICE_PACKAGES := kmod-usb2 kmod-usb-ledtrig-usbport
 endef
 TARGET_DEVICES += tplink_tl-mr3420-v3
+
+define Device/tplink_tl-mr3420-v3-cr-8m
+  $(Device/tplink-8mlzma)
+  SOC := qca9531
+  DEVICE_MODEL := TL-MR3420
+  DEVICE_VARIANT := v3 (custom ROM, 8MB flash)
+  DEVICE_PACKAGES := kmod-usb2 kmod-usb-ledtrig-usbport
+  TPLINK_HWID := 0x34200003
+  SUPPORTED_DEVICES += tplink,tl-mr3420-v3
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-mr3420-v3-cr-8m
+
+define Device/tplink_tl-mr3420-v3-cr-16m
+  $(Device/tplink-16mlzma)
+  SOC := qca9531
+  DEVICE_MODEL := TL-MR3420
+  DEVICE_VARIANT := v3 (custom ROM, 16MB flash)
+  DEVICE_PACKAGES := kmod-usb2 kmod-usb-ledtrig-usbport
+  TPLINK_HWID := 0x34200003
+  SUPPORTED_DEVICES += tplink,tl-mr3420-v3
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-mr3420-v3-cr-16m
 
 define Device/tplink_tl-wa701nd-v1
   $(Device/tplink-4m)
@@ -86,6 +254,28 @@ define Device/tplink_tl-wa701nd-v1
 endef
 TARGET_DEVICES += tplink_tl-wa701nd-v1
 
+define Device/tplink_tl-wa701nd-v1-cr-8m
+  $(Device/tplink-8m)
+  SOC := ar7240
+  DEVICE_MODEL := TL-WA701ND
+  DEVICE_VARIANT := v1 (custom ROM, 8MB flash)
+  TPLINK_HWID := 0x07010001
+  SUPPORTED_DEVICES += tplink,tl-wa701nd-v1 tl-wa901nd
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wa701nd-v1-cr-8m
+
+define Device/tplink_tl-wa701nd-v1-cr-16m
+  $(Device/tplink-16m)
+  SOC := ar7240
+  DEVICE_MODEL := TL-WA701ND
+  DEVICE_VARIANT := v1 (custom ROM, 16MB flash)
+  TPLINK_HWID := 0x07010001
+  SUPPORTED_DEVICES += tplink,tl-wa701nd-v1 tl-wa901nd
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wa701nd-v1-cr-16m
+
 define Device/tplink_tl-wa730re-v1
   $(Device/tplink-4m)
   SOC := ar7240
@@ -95,6 +285,28 @@ define Device/tplink_tl-wa730re-v1
   SUPPORTED_DEVICES += tl-wa901nd
 endef
 TARGET_DEVICES += tplink_tl-wa730re-v1
+
+define Device/tplink_tl-wa730re-v1-cr-8m
+  $(Device/tplink-8m)
+  SOC := ar7240
+  DEVICE_MODEL := TL-WA730RE
+  DEVICE_VARIANT := v1 (custom ROM, 8MB flash)
+  TPLINK_HWID := 0x07300001
+  SUPPORTED_DEVICES += tplink,tl-wa730re-v1 tl-wa901nd
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wa730re-v1-cr-8m
+
+define Device/tplink_tl-wa730re-v1-cr-16m
+  $(Device/tplink-16m)
+  SOC := ar7240
+  DEVICE_MODEL := TL-WA730RE
+  DEVICE_VARIANT := v1 (custom ROM, 16MB flash)
+  TPLINK_HWID := 0x07300001
+  SUPPORTED_DEVICES += tplink,tl-wa730re-v1 tl-wa901nd
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wa730re-v1-cr-16m
 
 define Device/tplink_tl-wa801nd-v1
   $(Device/tplink-4m)
@@ -106,6 +318,28 @@ define Device/tplink_tl-wa801nd-v1
 endef
 TARGET_DEVICES += tplink_tl-wa801nd-v1
 
+define Device/tplink_tl-wa801nd-v1-cr-8m
+  $(Device/tplink-8m)
+  SOC := ar7240
+  DEVICE_MODEL := TL-WA801ND
+  DEVICE_VARIANT := v1 (custom ROM, 8MB flash)
+  TPLINK_HWID := 0x08010001
+  SUPPORTED_DEVICES += tplink,tl-wa801nd-v1 tl-wa901nd
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wa801nd-v1-cr-8m
+
+define Device/tplink_tl-wa801nd-v1-cr-16m
+  $(Device/tplink-16m)
+  SOC := ar7240
+  DEVICE_MODEL := TL-WA801ND
+  DEVICE_VARIANT := v1 (custom ROM, 16MB flash)
+  TPLINK_HWID := 0x08010001
+  SUPPORTED_DEVICES += tplink,tl-wa801nd-v1 tl-wa901nd
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wa801nd-v1-cr-16m
+
 define Device/tplink_tl-wa801nd-v3
   $(Device/tplink-4mlzma)
   SOC := qca9533
@@ -115,6 +349,28 @@ define Device/tplink_tl-wa801nd-v3
   SUPPORTED_DEVICES += tl-wa801nd-v3
 endef
 TARGET_DEVICES += tplink_tl-wa801nd-v3
+
+define Device/tplink_tl-wa801nd-v3-cr-8m
+  $(Device/tplink-8mlzma)
+  SOC := qca9533
+  DEVICE_MODEL := TL-WA801ND
+  DEVICE_VARIANT := v3 (custom ROM, 8MB flash)
+  TPLINK_HWID := 0x08010003
+  SUPPORTED_DEVICES += tplink,tl-wa801nd-v3 tl-wa801nd-v3
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wa801nd-v3-cr-8m
+
+define Device/tplink_tl-wa801nd-v3-cr-16m
+  $(Device/tplink-16mlzma)
+  SOC := qca9533
+  DEVICE_MODEL := TL-WA801ND
+  DEVICE_VARIANT := v3 (custom ROM, 16MB flash)
+  TPLINK_HWID := 0x08010003
+  SUPPORTED_DEVICES += tplink,tl-wa801nd-v3 tl-wa801nd-v3
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wa801nd-v3-cr-16m
 
 define Device/tplink_tl-wa801nd-v4
   $(Device/tplink-4mlzma)
@@ -126,6 +382,28 @@ define Device/tplink_tl-wa801nd-v4
 endef
 TARGET_DEVICES += tplink_tl-wa801nd-v4
 
+define Device/tplink_tl-wa801nd-v4-cr-8m
+  $(Device/tplink-8mlzma)
+  SOC := qca9533
+  DEVICE_MODEL := TL-WA801ND
+  DEVICE_VARIANT := v4 (custom ROM, 8MB flash)
+  TPLINK_HWID := 0x08010004
+  SUPPORTED_DEVICES += tplink,tl-wa801nd-v4 tl-wa801nd-v3
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wa801nd-v4-cr-8m
+
+define Device/tplink_tl-wa801nd-v4-cr-16m
+  $(Device/tplink-16mlzma)
+  SOC := qca9533
+  DEVICE_MODEL := TL-WA801ND
+  DEVICE_VARIANT := v4 (custom ROM, 16MB flash)
+  TPLINK_HWID := 0x08010004
+  SUPPORTED_DEVICES += tplink,tl-wa801nd-v4 tl-wa801nd-v3
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wa801nd-v4-cr-16m
+
 define Device/tplink_tl-wa830re-v1
   $(Device/tplink-4m)
   SOC := ar7240
@@ -135,6 +413,28 @@ define Device/tplink_tl-wa830re-v1
   SUPPORTED_DEVICES += tl-wa901nd
 endef
 TARGET_DEVICES += tplink_tl-wa830re-v1
+
+define Device/tplink_tl-wa830re-v1-cr-8m
+  $(Device/tplink-8m)
+  SOC := ar7240
+  DEVICE_MODEL := TL-WA830RE
+  DEVICE_VARIANT := v1 (custom ROM, 8MB flash)
+  TPLINK_HWID := 0x08300010
+  SUPPORTED_DEVICES += tplink,tl-wa830re-v1 tl-wa901nd
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wa830re-v1-cr-8m
+
+define Device/tplink_tl-wa830re-v1-cr-16m
+  $(Device/tplink-16m)
+  SOC := ar7240
+  DEVICE_MODEL := TL-WA830RE
+  DEVICE_VARIANT := v1 (custom ROM, 16MB flash)
+  TPLINK_HWID := 0x08300010
+  SUPPORTED_DEVICES += tplink,tl-wa830re-v1 tl-wa901nd
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wa830re-v1-cr-16m
 
 define Device/tplink_tl-wa850re-v1
   $(Device/tplink-4mlzma)
@@ -146,6 +446,30 @@ define Device/tplink_tl-wa850re-v1
   SUPPORTED_DEVICES += tl-wa850re
 endef
 TARGET_DEVICES += tplink_tl-wa850re-v1
+
+define Device/tplink_tl-wa850re-v1-cr-8m
+  $(Device/tplink-8mlzma)
+  SOC := ar9341
+  DEVICE_MODEL := TL-WA850RE
+  DEVICE_VARIANT := v1 (custom ROM, 8MB flash)
+  DEVICE_PACKAGES := rssileds
+  TPLINK_HWID := 0x08500001
+  SUPPORTED_DEVICES += tplink,tl-wa850re-v1 tl-wa850re
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wa850re-v1-cr-8m
+
+define Device/tplink_tl-wa850re-v1-cr-16m
+  $(Device/tplink-16mlzma)
+  SOC := ar9341
+  DEVICE_MODEL := TL-WA850RE
+  DEVICE_VARIANT := v1 (custom ROM, 16MB flash)
+  DEVICE_PACKAGES := rssileds
+  TPLINK_HWID := 0x08500001
+  SUPPORTED_DEVICES += tplink,tl-wa850re-v1 tl-wa850re
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wa850re-v1-cr-16m
 
 define Device/tplink_tl-wa850re-v2
   $(Device/tplink-safeloader)
@@ -171,6 +495,28 @@ define Device/tplink_tl-wa860re-v1
 endef
 TARGET_DEVICES += tplink_tl-wa860re-v1
 
+define Device/tplink_tl-wa860re-v1-cr-8m
+  $(Device/tplink-8mlzma)
+  SOC := ar9341
+  DEVICE_MODEL := TL-WA860RE
+  DEVICE_VARIANT := v1 (custom ROM, 8MB flash)
+  TPLINK_HWID := 0x08600001
+  SUPPORTED_DEVICES += tplink,tl-wa860re-v1 tl-wa860re
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wa860re-v1-cr-8m
+
+define Device/tplink_tl-wa860re-v1-cr-16m
+  $(Device/tplink-16mlzma)
+  SOC := ar9341
+  DEVICE_MODEL := TL-WA860RE
+  DEVICE_VARIANT := v1 (custom ROM, 16MB flash)
+  TPLINK_HWID := 0x08600001
+  SUPPORTED_DEVICES += tplink,tl-wa860re-v1 tl-wa860re
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wa860re-v1-cr-16m
+
 define Device/tplink_tl-wa901nd-v1
   $(Device/tplink-4m)
   SOC := ar7240
@@ -180,6 +526,28 @@ define Device/tplink_tl-wa901nd-v1
   SUPPORTED_DEVICES += tl-wa901nd
 endef
 TARGET_DEVICES += tplink_tl-wa901nd-v1
+
+define Device/tplink_tl-wa901nd-v1-cr-8m
+  $(Device/tplink-8m)
+  SOC := ar7240
+  DEVICE_MODEL := TL-WA901ND
+  DEVICE_VARIANT := v1 (custom ROM, 8MB flash)
+  TPLINK_HWID := 0x09010001
+  SUPPORTED_DEVICES += tplink,tl-wa901nd-v1 tl-wa901nd
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wa901nd-v1-cr-8m
+
+define Device/tplink_tl-wa901nd-v1-cr-16m
+  $(Device/tplink-16m)
+  SOC := ar7240
+  DEVICE_MODEL := TL-WA901ND
+  DEVICE_VARIANT := v1 (custom ROM, 16MB flash)
+  TPLINK_HWID := 0x09010001
+  SUPPORTED_DEVICES += tplink,tl-wa901nd-v1 tl-wa901nd
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wa901nd-v1-cr-16m
 
 define Device/tplink_tl-wa901nd-v2
   $(Device/tplink-4m)
@@ -191,6 +559,28 @@ define Device/tplink_tl-wa901nd-v2
 endef
 TARGET_DEVICES += tplink_tl-wa901nd-v2
 
+define Device/tplink_tl-wa901nd-v2-cr-8m
+  $(Device/tplink-8m)
+  SOC := ar9132
+  DEVICE_MODEL := TL-WA901ND
+  DEVICE_VARIANT := v2 (custom ROM, 8MB flash)
+  TPLINK_HWID := 0x09010002
+  SUPPORTED_DEVICES += tplink,tl-wa901nd-v2 tl-wa901nd-v2
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wa901nd-v2-cr-8m
+
+define Device/tplink_tl-wa901nd-v2-cr-16m
+  $(Device/tplink-16m)
+  SOC := ar9132
+  DEVICE_MODEL := TL-WA901ND
+  DEVICE_VARIANT := v2 (custom ROM, 16MB flash)
+  TPLINK_HWID := 0x09010002
+  SUPPORTED_DEVICES += tplink,tl-wa901nd-v2 tl-wa901nd-v2
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wa901nd-v2-cr-16m
+
 define Device/tplink_tl-wa901nd-v3
   $(Device/tplink-4mlzma)
   SOC := ar9341
@@ -200,6 +590,28 @@ define Device/tplink_tl-wa901nd-v3
   SUPPORTED_DEVICES += tl-wa901nd-v3
 endef
 TARGET_DEVICES += tplink_tl-wa901nd-v3
+
+define Device/tplink_tl-wa901nd-v3-cr-8m
+  $(Device/tplink-8mlzma)
+  SOC := ar9341
+  DEVICE_MODEL := TL-WA901ND
+  DEVICE_VARIANT := v3 (custom ROM, 8MB flash)
+  TPLINK_HWID := 0x09010003
+  SUPPORTED_DEVICES += tplink,tl-wa901nd-v3 tl-wa901nd-v3
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wa901nd-v3-cr-8m
+
+define Device/tplink_tl-wa901nd-v3-cr-16m
+  $(Device/tplink-16mlzma)
+  SOC := ar9341
+  DEVICE_MODEL := TL-WA901ND
+  DEVICE_VARIANT := v3 (custom ROM, 16MB flash)
+  TPLINK_HWID := 0x09010003
+  SUPPORTED_DEVICES += tplink,tl-wa901nd-v3 tl-wa901nd-v3
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wa901nd-v3-cr-16m
 
 define Device/tplink_tl-wa901nd-v4
   $(Device/tplink-4mlzma)
@@ -212,6 +624,28 @@ define Device/tplink_tl-wa901nd-v4
 endef
 TARGET_DEVICES += tplink_tl-wa901nd-v4
 
+define Device/tplink_tl-wa901nd-v4-cr-8m
+  $(Device/tplink-8mlzma)
+  SOC := tp9343
+  DEVICE_MODEL := TL-WA901ND
+  DEVICE_VARIANT := v4 (custom ROM, 8MB flash)
+  TPLINK_HWID := 0x09010004
+  SUPPORTED_DEVICES += tplink,tl-wa901nd-v4 tl-wa901nd-v4
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wa901nd-v4-cr-8m
+
+define Device/tplink_tl-wa901nd-v4-cr-16m
+  $(Device/tplink-16mlzma)
+  SOC := tp9343
+  DEVICE_MODEL := TL-WA901ND
+  DEVICE_VARIANT := v4 (custom ROM, 16MB flash)
+  TPLINK_HWID := 0x09010004
+  SUPPORTED_DEVICES += tplink,tl-wa901nd-v4 tl-wa901nd-v4
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wa901nd-v4-cr-16m
+
 define Device/tplink_tl-wa901nd-v5
   $(Device/tplink-4mlzma)
   SOC := tp9343
@@ -222,6 +656,28 @@ define Device/tplink_tl-wa901nd-v5
   IMAGE/factory.bin := tplink-v1-image factory -C EU
 endef
 TARGET_DEVICES += tplink_tl-wa901nd-v5
+
+define Device/tplink_tl-wa901nd-v5-cr-8m
+  $(Device/tplink-8mlzma)
+  SOC := tp9343
+  DEVICE_MODEL := TL-WA901ND
+  DEVICE_VARIANT := v5 (custom ROM, 8MB flash)
+  TPLINK_HWID := 0x09010005
+  SUPPORTED_DEVICES += tplink,tl-wa901nd-v5 tl-wa901nd-v5
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wa901nd-v5-cr-8m
+
+define Device/tplink_tl-wa901nd-v5-cr-16m
+  $(Device/tplink-16mlzma)
+  SOC := tp9343
+  DEVICE_MODEL := TL-WA901ND
+  DEVICE_VARIANT := v5 (custom ROM, 16MB flash)
+  TPLINK_HWID := 0x09010005
+  SUPPORTED_DEVICES += tplink,tl-wa901nd-v5 tl-wa901nd-v5
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wa901nd-v5-cr-16m
 
 define Device/tplink_tl-wpa8630p-v2
   $(Device/tplink-safeloader)
@@ -269,6 +725,30 @@ define Device/tplink_tl-wr703n
 endef
 TARGET_DEVICES += tplink_tl-wr703n
 
+define Device/tplink_tl-wr703n-cr-8m
+  $(Device/tplink-8mlzma)
+  SOC := ar9331
+  DEVICE_MODEL := TL-WR703N
+  DEVICE_VARIANT := (custom ROM, 8MB flash)
+  DEVICE_PACKAGES := kmod-usb-chipidea2
+  TPLINK_HWID := 0x07030101
+  SUPPORTED_DEVICES += tplink,tl-wr703n tl-wr703n
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wr703n-cr-8m
+
+define Device/tplink_tl-wr703n-cr-16m
+  $(Device/tplink-16mlzma)
+  SOC := ar9331
+  DEVICE_MODEL := TL-WR703N
+  DEVICE_VARIANT := (custom ROM, 16MB flash)
+  DEVICE_PACKAGES := kmod-usb-chipidea2
+  TPLINK_HWID := 0x07030101
+  SUPPORTED_DEVICES += tplink,tl-wr703n tl-wr703n
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wr703n-cr-16m
+
 define Device/tplink_tl-wr740n-v1
   $(Device/tplink-4m)
   SOC := ar7240
@@ -278,6 +758,28 @@ define Device/tplink_tl-wr740n-v1
   SUPPORTED_DEVICES += tl-wr741nd
 endef
 TARGET_DEVICES += tplink_tl-wr740n-v1
+
+define Device/tplink_tl-wr740n-v1-cr-8m
+  $(Device/tplink-8m)
+  SOC := ar7240
+  DEVICE_MODEL := TL-WR740N
+  DEVICE_VARIANT := v1/v2 (custom ROM, 8MB flash)
+  TPLINK_HWID := 0x07400001
+  SUPPORTED_DEVICES += tplink,tl-wr740n-v1 tl-wr741nd
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wr740n-v1-cr-8m
+
+define Device/tplink_tl-wr740n-v1-cr-16m
+  $(Device/tplink-16m)
+  SOC := ar7240
+  DEVICE_MODEL := TL-WR740N
+  DEVICE_VARIANT := v1/v2 (custom ROM, 16MB flash)
+  TPLINK_HWID := 0x07400001
+  SUPPORTED_DEVICES += tplink,tl-wr740n-v1 tl-wr741nd
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wr740n-v1-cr-16m
 
 define Device/tplink_tl-wr740n-v3
   $(Device/tplink-4m)
@@ -289,6 +791,28 @@ define Device/tplink_tl-wr740n-v3
 endef
 TARGET_DEVICES += tplink_tl-wr740n-v3
 
+define Device/tplink_tl-wr740n-v3-cr-8m
+  $(Device/tplink-8m)
+  SOC := ar7240
+  DEVICE_MODEL := TL-WR740N
+  DEVICE_VARIANT := v3 (custom ROM, 8MB flash)
+  TPLINK_HWID := 0x07400003
+  SUPPORTED_DEVICES += tplink,tl-wr740n-v3 tl-wr741nd
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wr740n-v3-cr-8m
+
+define Device/tplink_tl-wr740n-v3-cr-16m
+  $(Device/tplink-16m)
+  SOC := ar7240
+  DEVICE_MODEL := TL-WR740N
+  DEVICE_VARIANT := v3 (custom ROM, 16MB flash)
+  TPLINK_HWID := 0x07400003
+  SUPPORTED_DEVICES += tplink,tl-wr740n-v3 tl-wr741nd
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wr740n-v3-cr-16m
+
 define Device/tplink_tl-wr740n-v4
   $(Device/tplink-4mlzma)
   SOC := ar9331
@@ -298,6 +822,28 @@ define Device/tplink_tl-wr740n-v4
   SUPPORTED_DEVICES += tl-wr741nd-v4
 endef
 TARGET_DEVICES += tplink_tl-wr740n-v4
+
+define Device/tplink_tl-wr740n-v4-cr-8m
+  $(Device/tplink-8mlzma)
+  SOC := ar9331
+  DEVICE_MODEL := TL-WR740N
+  DEVICE_VARIANT := v4 (custom ROM, 8MB flash)
+  TPLINK_HWID := 0x07400004
+  SUPPORTED_DEVICES += tplink,tl-wr740n-v4 tl-wr741nd-v4
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wr740n-v4-cr-8m
+
+define Device/tplink_tl-wr740n-v4-cr-16m
+  $(Device/tplink-16mlzma)
+  SOC := ar9331
+  DEVICE_MODEL := TL-WR740N
+  DEVICE_VARIANT := v4 (custom ROM, 16MB flash)
+  TPLINK_HWID := 0x07400004
+  SUPPORTED_DEVICES += tplink,tl-wr740n-v4 tl-wr741nd-v4
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wr740n-v4-cr-16m
 
 define Device/tplink_tl-wr740n-v5
   $(Device/tplink-4mlzma)
@@ -309,6 +855,28 @@ define Device/tplink_tl-wr740n-v5
 endef
 TARGET_DEVICES += tplink_tl-wr740n-v5
 
+define Device/tplink_tl-wr740n-v5-cr-8m
+  $(Device/tplink-8mlzma)
+  SOC := ar9331
+  DEVICE_MODEL := TL-WR740N
+  DEVICE_VARIANT := v5 (custom ROM, 8MB flash)
+  TPLINK_HWID := 0x07400005
+  SUPPORTED_DEVICES += tplink,tl-wr740n-v5 tl-wr741nd-v4
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wr740n-v5-cr-8m
+
+define Device/tplink_tl-wr740n-v5-cr-16m
+  $(Device/tplink-16mlzma)
+  SOC := ar9331
+  DEVICE_MODEL := TL-WR740N
+  DEVICE_VARIANT := v5 (custom ROM, 16MB flash)
+  TPLINK_HWID := 0x07400005
+  SUPPORTED_DEVICES += tplink,tl-wr740n-v5 tl-wr741nd-v4
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wr740n-v5-cr-16m
+
 define Device/tplink_tl-wr741-v1
   $(Device/tplink-4m)
   SOC := ar7240
@@ -318,6 +886,28 @@ define Device/tplink_tl-wr741-v1
   SUPPORTED_DEVICES += tl-wr741nd
 endef
 TARGET_DEVICES += tplink_tl-wr741-v1
+
+define Device/tplink_tl-wr741-v1-cr-8m
+  $(Device/tplink-8m)
+  SOC := ar7240
+  DEVICE_MODEL := TL-WR741N/ND
+  DEVICE_VARIANT := v1/v2 (custom ROM, 8MB flash)
+  TPLINK_HWID := 0x07410001
+  SUPPORTED_DEVICES += tplink,tl-wr741-v1 tl-wr741nd
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wr741-v1-cr-8m
+
+define Device/tplink_tl-wr741-v1-cr-16m
+  $(Device/tplink-16m)
+  SOC := ar7240
+  DEVICE_MODEL := TL-WR741N/ND
+  DEVICE_VARIANT := v1/v2 (custom ROM, 16MB flash)
+  TPLINK_HWID := 0x07410001
+  SUPPORTED_DEVICES += tplink,tl-wr741-v1 tl-wr741nd
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wr741-v1-cr-16m
 
 define Device/tplink_tl-wr741nd-v4
   $(Device/tplink-4mlzma)
@@ -329,6 +919,28 @@ define Device/tplink_tl-wr741nd-v4
 endef
 TARGET_DEVICES += tplink_tl-wr741nd-v4
 
+define Device/tplink_tl-wr741nd-v4-cr-8m
+  $(Device/tplink-8mlzma)
+  SOC := ar9331
+  DEVICE_MODEL := TL-WR741N/ND
+  DEVICE_VARIANT := v4 (custom ROM, 8MB flash)
+  TPLINK_HWID := 0x07410004
+  SUPPORTED_DEVICES += tplink,tl-wr741nd-v4 tl-wr741nd-v4
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wr741nd-v4-cr-8m
+
+define Device/tplink_tl-wr741nd-v4-cr-16m
+  $(Device/tplink-16mlzma)
+  SOC := ar9331
+  DEVICE_MODEL := TL-WR741N/ND
+  DEVICE_VARIANT := v4 (custom ROM, 16MB flash)
+  TPLINK_HWID := 0x07410004
+  SUPPORTED_DEVICES += tplink,tl-wr741nd-v4 tl-wr741nd-v4
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wr741nd-v4-cr-16m
+
 define Device/tplink_tl-wr743nd-v1
   $(Device/tplink-4m)
   SOC := ar7240
@@ -339,6 +951,28 @@ define Device/tplink_tl-wr743nd-v1
 endef
 TARGET_DEVICES += tplink_tl-wr743nd-v1
 
+define Device/tplink_tl-wr743nd-v1-cr-8m
+  $(Device/tplink-8m)
+  SOC := ar7240
+  DEVICE_MODEL := TL-WR743ND
+  DEVICE_VARIANT := v1 (custom ROM, 8MB flash)
+  TPLINK_HWID := 0x07430001
+  SUPPORTED_DEVICES += tplink,tl-wr743nd-v1 tl-wr741nd
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wr743nd-v1-cr-8m
+
+define Device/tplink_tl-wr743nd-v1-cr-16m
+  $(Device/tplink-16m)
+  SOC := ar7240
+  DEVICE_MODEL := TL-WR743ND
+  DEVICE_VARIANT := v1 (custom ROM, 16MB flash)
+  TPLINK_HWID := 0x07430001
+  SUPPORTED_DEVICES += tplink,tl-wr743nd-v1 tl-wr741nd
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wr743nd-v1-cr-16m
+
 define Device/tplink_tl-wr802n-v1
   $(Device/tplink-4mlzma)
   SOC := qca9533
@@ -348,6 +982,28 @@ define Device/tplink_tl-wr802n-v1
   SUPPORTED_DEVICES += tl-wr802n-v1
 endef
 TARGET_DEVICES += tplink_tl-wr802n-v1
+
+define Device/tplink_tl-wr802n-v1-cr-8m
+  $(Device/tplink-8mlzma)
+  SOC := qca9533
+  DEVICE_MODEL := TL-WR802N
+  DEVICE_VARIANT := v1 (custom ROM, 8MB flash)
+  TPLINK_HWID := 0x08020001
+  SUPPORTED_DEVICES += tplink,tl-wr802n-v1 tl-wr802n-v1
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wr802n-v1-cr-8m
+
+define Device/tplink_tl-wr802n-v1-cr-16m
+  $(Device/tplink-16mlzma)
+  SOC := qca9533
+  DEVICE_MODEL := TL-WR802N
+  DEVICE_VARIANT := v1 (custom ROM, 16MB flash)
+  TPLINK_HWID := 0x08020001
+  SUPPORTED_DEVICES += tplink,tl-wr802n-v1 tl-wr802n-v1
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wr802n-v1-cr-16m
 
 define Device/tplink_tl-wr802n-v2
   $(Device/tplink-4mlzma)
@@ -363,6 +1019,30 @@ define Device/tplink_tl-wr802n-v2
 endef
 TARGET_DEVICES += tplink_tl-wr802n-v2
 
+define Device/tplink_tl-wr802n-v2-cr-8m
+  $(Device/tplink-8mlzma)
+  SOC := qca9533
+  DEVICE_MODEL := TL-WR802N
+  DEVICE_VARIANT := v2 (custom ROM, 8MB flash)
+  TPLINK_HWID := 0x08020002
+  TPLINK_HWREV := 2
+  SUPPORTED_DEVICES += tplink,tl-wr802n-v2 tl-wr802n-v2
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wr802n-v2-cr-8m
+
+define Device/tplink_tl-wr802n-v2-cr-16m
+  $(Device/tplink-16mlzma)
+  SOC := qca9533
+  DEVICE_MODEL := TL-WR802N
+  DEVICE_VARIANT := v2 (custom ROM, 16MB flash)
+  TPLINK_HWID := 0x08020002
+  TPLINK_HWREV := 2
+  SUPPORTED_DEVICES += tplink,tl-wr802n-v2 tl-wr802n-v2
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wr802n-v2-cr-16m
+
 define Device/tplink_tl-wr841-v5
   $(Device/tplink-4m)
   SOC := ar7240
@@ -372,6 +1052,28 @@ define Device/tplink_tl-wr841-v5
   SUPPORTED_DEVICES += tl-wr741nd
 endef
 TARGET_DEVICES += tplink_tl-wr841-v5
+
+define Device/tplink_tl-wr841-v5-cr-8m
+  $(Device/tplink-8m)
+  SOC := ar7240
+  DEVICE_MODEL := TL-WR841N/ND
+  DEVICE_VARIANT := v5/v6 (custom ROM, 8MB flash)
+  TPLINK_HWID := 0x08410005
+  SUPPORTED_DEVICES += tplink,tl-wr841-v5 tl-wr741nd
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wr841-v5-cr-8m
+
+define Device/tplink_tl-wr841-v5-cr-16m
+  $(Device/tplink-16m)
+  SOC := ar7240
+  DEVICE_MODEL := TL-WR841N/ND
+  DEVICE_VARIANT := v5/v6 (custom ROM, 16MB flash)
+  TPLINK_HWID := 0x08410005
+  SUPPORTED_DEVICES += tplink,tl-wr841-v5 tl-wr741nd
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wr841-v5-cr-16m
 
 define Device/tplink_tl-wr841-v7
   $(Device/tplink-4m)
@@ -383,6 +1085,28 @@ define Device/tplink_tl-wr841-v7
 endef
 TARGET_DEVICES += tplink_tl-wr841-v7
 
+define Device/tplink_tl-wr841-v7-cr-8m
+  $(Device/tplink-8m)
+  SOC := ar7241
+  DEVICE_MODEL := TL-WR841N/ND
+  DEVICE_VARIANT := v7 (custom ROM, 8MB flash)
+  TPLINK_HWID := 0x08410007
+  SUPPORTED_DEVICES += tplink,tl-wr841-v7 tl-wr841n-v7
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wr841-v7-cr-8m
+
+define Device/tplink_tl-wr841-v7-cr-16m
+  $(Device/tplink-16m)
+  SOC := ar7241
+  DEVICE_MODEL := TL-WR841N/ND
+  DEVICE_VARIANT := v7 (custom ROM, 16MB flash)
+  TPLINK_HWID := 0x08410007
+  SUPPORTED_DEVICES += tplink,tl-wr841-v7 tl-wr841n-v7
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wr841-v7-cr-16m
+
 define Device/tplink_tl-wr841-v8
   $(Device/tplink-4mlzma)
   SOC := ar9341
@@ -392,6 +1116,28 @@ define Device/tplink_tl-wr841-v8
   SUPPORTED_DEVICES += tl-wr841n-v8
 endef
 TARGET_DEVICES += tplink_tl-wr841-v8
+
+define Device/tplink_tl-wr841-v8-cr-8m
+  $(Device/tplink-8mlzma)
+  SOC := ar9341
+  DEVICE_MODEL := TL-WR841N/ND
+  DEVICE_VARIANT := v8 (custom ROM, 8MB flash)
+  TPLINK_HWID := 0x08410008
+  SUPPORTED_DEVICES += tplink,tl-wr841-v8 tl-wr841n-v8
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wr841-v8-cr-8m
+
+define Device/tplink_tl-wr841-v8-cr-16m
+  $(Device/tplink-16mlzma)
+  SOC := ar9341
+  DEVICE_MODEL := TL-WR841N/ND
+  DEVICE_VARIANT := v8 (custom ROM, 16MB flash)
+  TPLINK_HWID := 0x08410008
+  SUPPORTED_DEVICES += tplink,tl-wr841-v8 tl-wr841n-v8
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wr841-v8-cr-16m
 
 define Device/tplink_tl-wr841-v9
   $(Device/tplink-4mlzma)
@@ -403,6 +1149,28 @@ define Device/tplink_tl-wr841-v9
 endef
 TARGET_DEVICES += tplink_tl-wr841-v9
 
+define Device/tplink_tl-wr841-v9-cr-8m
+  $(Device/tplink-8mlzma)
+  SOC := qca9533
+  DEVICE_MODEL := TL-WR841N/ND
+  DEVICE_VARIANT := v9 (custom ROM, 8MB flash)
+  TPLINK_HWID := 0x08410009
+  SUPPORTED_DEVICES += tplink,tl-wr841-v9 tl-wr841n-v9
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wr841-v9-cr-8m
+
+define Device/tplink_tl-wr841-v9-cr-16m
+  $(Device/tplink-16mlzma)
+  SOC := qca9533
+  DEVICE_MODEL := TL-WR841N/ND
+  DEVICE_VARIANT := v9 (custom ROM, 16MB flash)
+  TPLINK_HWID := 0x08410009
+  SUPPORTED_DEVICES += tplink,tl-wr841-v9 tl-wr841n-v9
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wr841-v9-cr-16m
+
 define Device/tplink_tl-wr841-v10
   $(Device/tplink-4mlzma)
   SOC := qca9533
@@ -412,6 +1180,28 @@ define Device/tplink_tl-wr841-v10
   SUPPORTED_DEVICES += tl-wr841n-v9
 endef
 TARGET_DEVICES += tplink_tl-wr841-v10
+
+define Device/tplink_tl-wr841-v10-cr-8m
+  $(Device/tplink-8mlzma)
+  SOC := qca9533
+  DEVICE_MODEL := TL-WR841N/ND
+  DEVICE_VARIANT := v10 (custom ROM, 8MB flash)
+  TPLINK_HWID := 0x08410010
+  SUPPORTED_DEVICES += tplink,tl-wr841-v10 tl-wr841n-v9
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wr841-v10-cr-8m
+
+define Device/tplink_tl-wr841-v10-cr-16m
+  $(Device/tplink-16mlzma)
+  SOC := qca9533
+  DEVICE_MODEL := TL-WR841N/ND
+  DEVICE_VARIANT := v10 (custom ROM, 16MB flash)
+  TPLINK_HWID := 0x08410010
+  SUPPORTED_DEVICES += tplink,tl-wr841-v10 tl-wr841n-v9
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wr841-v10-cr-16m
 
 define Device/tplink_tl-wr841-v11
   $(Device/tplink-4mlzma)
@@ -426,6 +1216,28 @@ define Device/tplink_tl-wr841-v11
 endef
 TARGET_DEVICES += tplink_tl-wr841-v11
 
+define Device/tplink_tl-wr841-v11-cr-8m
+  $(Device/tplink-8mlzma)
+  SOC := qca9533
+  DEVICE_MODEL := TL-WR841N/ND
+  DEVICE_VARIANT := v11 (custom ROM, 8MB flash)
+  TPLINK_HWID := 0x08410011
+  SUPPORTED_DEVICES += tplink,tl-wr841-v11 tl-wr841n-v11
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wr841-v11-cr-8m
+
+define Device/tplink_tl-wr841-v11-cr-16m
+  $(Device/tplink-16mlzma)
+  SOC := qca9533
+  DEVICE_MODEL := TL-WR841N/ND
+  DEVICE_VARIANT := v11 (custom ROM, 16MB flash)
+  TPLINK_HWID := 0x08410011
+  SUPPORTED_DEVICES += tplink,tl-wr841-v11 tl-wr841n-v11
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wr841-v11-cr-16m
+
 define Device/tplink_tl-wr841-v12
   $(Device/tplink-4mlzma)
   SOC := qca9533
@@ -439,6 +1251,28 @@ define Device/tplink_tl-wr841-v12
 endef
 TARGET_DEVICES += tplink_tl-wr841-v12
 
+define Device/tplink_tl-wr841-v12-cr-8m
+  $(Device/tplink-8mlzma)
+  SOC := qca9533
+  DEVICE_MODEL := TL-WR841N/ND
+  DEVICE_VARIANT := v12 (custom ROM, 8MB flash)
+  TPLINK_HWID := 0x08410012
+  SUPPORTED_DEVICES += tplink,tl-wr841-v12 tl-wr841n-v11
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wr841-v12-cr-8m
+
+define Device/tplink_tl-wr841-v12-cr-16m
+  $(Device/tplink-16mlzma)
+  SOC := qca9533
+  DEVICE_MODEL := TL-WR841N/ND
+  DEVICE_VARIANT := v12 (custom ROM, 16MB flash)
+  TPLINK_HWID := 0x08410012
+  SUPPORTED_DEVICES += tplink,tl-wr841-v12 tl-wr841n-v11
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wr841-v12-cr-16m
+
 define Device/tplink_tl-wr940n-v3
   $(Device/tplink-4mlzma)
   SOC := tp9343
@@ -448,6 +1282,28 @@ define Device/tplink_tl-wr940n-v3
   SUPPORTED_DEVICES += tl-wr941nd-v6
 endef
 TARGET_DEVICES += tplink_tl-wr940n-v3
+
+define Device/tplink_tl-wr940n-v3-cr-8m
+  $(Device/tplink-8mlzma)
+  SOC := tp9343
+  DEVICE_MODEL := TL-WR940N
+  DEVICE_VARIANT := v3 (custom ROM, 8MB flash)
+  TPLINK_HWID := 0x09410006
+  SUPPORTED_DEVICES += tplink,tl-wr940n-v3 tl-wr941nd-v6
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wr940n-v3-cr-8m
+
+define Device/tplink_tl-wr940n-v3-cr-16m
+  $(Device/tplink-16mlzma)
+  SOC := tp9343
+  DEVICE_MODEL := TL-WR940N
+  DEVICE_VARIANT := v3 (custom ROM, 16MB flash)
+  TPLINK_HWID := 0x09410006
+  SUPPORTED_DEVICES += tplink,tl-wr940n-v3 tl-wr941nd-v6
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wr940n-v3-cr-16m
 
 define Device/tplink_tl-wr940n-v4
   $(Device/tplink-4mlzma)
@@ -463,6 +1319,28 @@ define Device/tplink_tl-wr940n-v4
 endef
 TARGET_DEVICES += tplink_tl-wr940n-v4
 
+define Device/tplink_tl-wr940n-v4-cr-8m
+  $(Device/tplink-8mlzma)
+  SOC := tp9343
+  DEVICE_MODEL := TL-WR940N
+  DEVICE_VARIANT := v4 (custom ROM, 8MB flash)
+  TPLINK_HWID := 0x09400004
+  SUPPORTED_DEVICES += tplink,tl-wr940n-v4 tl-wr940n-v4
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wr940n-v4-cr-8m
+
+define Device/tplink_tl-wr940n-v4-cr-16m
+  $(Device/tplink-16mlzma)
+  SOC := tp9343
+  DEVICE_MODEL := TL-WR940N
+  DEVICE_VARIANT := v4 (custom ROM, 16MB flash)
+  TPLINK_HWID := 0x09400004
+  SUPPORTED_DEVICES += tplink,tl-wr940n-v4 tl-wr940n-v4
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wr940n-v4-cr-16m
+
 define Device/tplink_tl-wr940n-v6
   $(Device/tplink-4mlzma)
   SOC := tp9343
@@ -476,6 +1354,28 @@ define Device/tplink_tl-wr940n-v6
   IMAGE/factory-br.bin := tplink-v1-image factory -C BR
 endef
 TARGET_DEVICES += tplink_tl-wr940n-v6
+
+define Device/tplink_tl-wr940n-v6-cr-8m
+  $(Device/tplink-8mlzma)
+  SOC := tp9343
+  DEVICE_MODEL := TL-WR940N
+  DEVICE_VARIANT := v6 (custom ROM, 8MB flash)
+  TPLINK_HWID := 0x09400006
+  SUPPORTED_DEVICES += tplink,tl-wr940n-v6 tl-wr940n-v6
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wr940n-v6-cr-8m
+
+define Device/tplink_tl-wr940n-v6-cr-16m
+  $(Device/tplink-16mlzma)
+  SOC := tp9343
+  DEVICE_MODEL := TL-WR940N
+  DEVICE_VARIANT := v6 (custom ROM, 16MB flash)
+  TPLINK_HWID := 0x09400006
+  SUPPORTED_DEVICES += tplink,tl-wr940n-v6 tl-wr940n-v6
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wr940n-v6-cr-16m
 
 define Device/tplink_tl-wr941-v2
   $(Device/tplink-4m)
@@ -491,6 +1391,30 @@ define Device/tplink_tl-wr941-v2
 endef
 TARGET_DEVICES += tplink_tl-wr941-v2
 
+define Device/tplink_tl-wr941-v2-cr-8m
+  $(Device/tplink-8m)
+  SOC := ar9132
+  DEVICE_MODEL := TL-WR941ND
+  DEVICE_VARIANT := v2/v3 (custom ROM, 8MB flash)
+  TPLINK_HWID := 0x09410002
+  TPLINK_HWREV := 2
+  SUPPORTED_DEVICES += tplink,tl-wr941-v2 tl-wr941nd
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wr941-v2-cr-8m
+
+define Device/tplink_tl-wr941-v2-cr-16m
+  $(Device/tplink-16m)
+  SOC := ar9132
+  DEVICE_MODEL := TL-WR941ND
+  DEVICE_VARIANT := v2/v3 (custom ROM, 16MB flash)
+  TPLINK_HWID := 0x09410002
+  TPLINK_HWREV := 2
+  SUPPORTED_DEVICES += tplink,tl-wr941-v2 tl-wr941nd
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wr941-v2-cr-16m
+
 define Device/tplink_tl-wr941-v4
   $(Device/tplink-4m)
   SOC := ar7240
@@ -504,6 +1428,28 @@ define Device/tplink_tl-wr941-v4
 endef
 TARGET_DEVICES += tplink_tl-wr941-v4
 
+define Device/tplink_tl-wr941-v4-cr-8m
+  $(Device/tplink-8m)
+  SOC := ar7240
+  DEVICE_MODEL := TL-WR941ND
+  DEVICE_VARIANT := v4 (custom ROM, 8MB flash)
+  TPLINK_HWID := 0x09410004
+  SUPPORTED_DEVICES += tplink,tl-wr941-v4 tl-wr741nd
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wr941-v4-cr-8m
+
+define Device/tplink_tl-wr941-v4-cr-16m
+  $(Device/tplink-16m)
+  SOC := ar7240
+  DEVICE_MODEL := TL-WR941ND
+  DEVICE_VARIANT := v4 (custom ROM, 16MB flash)
+  TPLINK_HWID := 0x09410004
+  SUPPORTED_DEVICES += tplink,tl-wr941-v4 tl-wr741nd
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wr941-v4-cr-16m
+
 define Device/tplink_tl-wr941nd-v5
   $(Device/tplink-4mlzma)
   SOC := ar9341
@@ -513,6 +1459,28 @@ define Device/tplink_tl-wr941nd-v5
   SUPPORTED_DEVICES += tl-wr941nd-v5
 endef
 TARGET_DEVICES += tplink_tl-wr941nd-v5
+
+define Device/tplink_tl-wr941nd-v5-cr-8m
+  $(Device/tplink-8mlzma)
+  SOC := ar9341
+  DEVICE_MODEL := TL-WR941ND
+  DEVICE_VARIANT := v5 (custom ROM, 8MB flash)
+  TPLINK_HWID := 0x09410005
+  SUPPORTED_DEVICES += tplink,tl-wr941nd-v5 tl-wr941nd-v5
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wr941nd-v5-cr-8m
+
+define Device/tplink_tl-wr941nd-v5-cr-16m
+  $(Device/tplink-16mlzma)
+  SOC := ar9341
+  DEVICE_MODEL := TL-WR941ND
+  DEVICE_VARIANT := v5 (custom ROM, 16MB flash)
+  TPLINK_HWID := 0x09410005
+  SUPPORTED_DEVICES += tplink,tl-wr941nd-v5 tl-wr941nd-v5
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wr941nd-v5-cr-16m
 
 define Device/tplink_tl-wr941nd-v6
   $(Device/tplink-4mlzma)
@@ -524,6 +1492,28 @@ define Device/tplink_tl-wr941nd-v6
 endef
 TARGET_DEVICES += tplink_tl-wr941nd-v6
 
+define Device/tplink_tl-wr941nd-v6-cr-8m
+  $(Device/tplink-8mlzma)
+  SOC := tp9343
+  DEVICE_MODEL := TL-WR941ND
+  DEVICE_VARIANT := v6 (custom ROM, 8MB flash)
+  TPLINK_HWID := 0x09410006
+  SUPPORTED_DEVICES += tplink,tl-wr941nd-v6 tl-wr941nd-v6
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wr941nd-v6-cr-8m
+
+define Device/tplink_tl-wr941nd-v6-cr-16m
+  $(Device/tplink-16mlzma)
+  SOC := tp9343
+  DEVICE_MODEL := TL-WR941ND
+  DEVICE_VARIANT := v6 (custom ROM, 16MB flash)
+  TPLINK_HWID := 0x09410006
+  SUPPORTED_DEVICES += tplink,tl-wr941nd-v6 tl-wr941nd-v6
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wr941nd-v6-cr-16m
+
 define Device/tplink_tl-wr941n-v7-cn
   $(Device/tplink-4mlzma)
   SOC := qca9558
@@ -532,3 +1522,25 @@ define Device/tplink_tl-wr941n-v7-cn
   TPLINK_HWID := 0x09410007
 endef
 TARGET_DEVICES += tplink_tl-wr941n-v7-cn
+
+define Device/tplink_tl-wr941n-v7-cn-cr-8m
+  $(Device/tplink-8mlzma)
+  SOC := qca9558
+  DEVICE_MODEL := TL-WR941N
+  DEVICE_VARIANT := v7 (CN) (custom ROM, 8MB flash)
+  TPLINK_HWID := 0x09410007
+  SUPPORTED_DEVICES += tplink,tl-wr941n-v7-cn
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wr941n-v7-cn-cr-8m
+
+define Device/tplink_tl-wr941n-v7-cn-cr-16m
+  $(Device/tplink-16mlzma)
+  SOC := qca9558
+  DEVICE_MODEL := TL-WR941N
+  DEVICE_VARIANT := v7 (CN) (custom ROM, 16MB flash)
+  TPLINK_HWID := 0x09410007
+  SUPPORTED_DEVICES += tplink,tl-wr941n-v7-cn
+  DEFAULT := n
+endef
+TARGET_DEVICES += tplink_tl-wr941n-v7-cn-cr-16m
