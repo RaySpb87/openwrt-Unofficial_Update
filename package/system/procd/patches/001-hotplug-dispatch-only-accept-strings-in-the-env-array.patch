@@ -1,0 +1,67 @@
+From 4384418b5a8e8b5f24f6d70986453259d4d0ad3e Mon Sep 17 00:00:00 2001
+From: Hauke Mehrtens <hauke@hauke-m.de>
+Date: Sun, 13 Dec 2026 00:47:54 +0100
+Subject: [PATCH] hotplug-dispatch: only accept strings in the env array
+
+hotplug_call() reads every element of the "env" array with
+blobmsg_get_string(), but blobmsg_parse() only validates the array
+itself, not its elements. A caller can send numbers, nested tables or
+strings without a terminating NUL. procd then runs strlen() and
+strchr() past the end of the element and replaces the first '=' it
+finds there with a NUL. That byte is not restored when the name turns
+out to be invalid.
+
+Reject the call unless every element is a NUL terminated string.
+
+Fixes: 08938fe1cbc0 ("procd: add hotplug-call dispatcher")
+Assisted-by: Claude:claude-opus-5-5
+Link: https://github.com/openwrt/procd/pull/80
+Signed-off-by: Hauke Mehrtens <hauke@hauke-m.de>
+---
+Backported to procd 2023-06-25 (OpenWrt 23.05 fork) as part of the
+OpenWrt 25.12.7 security backport series.
+
+Upstream advisory: GHSA-prm4-4v9v-r56r (High, CVSS 7.0, CWE-184/454).
+This commit is the hardening prerequisite of the main fix (patch 002,
+upstream 3acd9fea6190); both belong to the same upstream pull request
+(openwrt/procd#80) and are shipped in OpenWrt 25.12.7 via
+openwrt/openwrt@5299b4c ("procd: cherry pick security fixes").
+
+Applicability to 23.05: the hotplug.<subsystem> dispatcher (ubus
+objects hotplug.dhcp/neigh/tftp/...) was added upstream in
+08938fe1cbc0 (December 2020) and is present in the 2023-06-25
+snapshot (hotplug-dispatch.c), unlike the 19.07 fork (procd
+2020-03-07) where GHSA-prm4-4v9v-r56r does not apply at all (report
+005). The default ACLs grant hotplug.dhcp/neigh/tftp to the
+unprivileged dnsmasq user and hotplug.ntp to the ntp user, so the
+unvalidated env array is reachable.
+
+The bug is load-bearing here: libubox 2023-05-23 blobmsg_get_string()
+(blobmsg.h) returns the raw attribute data without checking the
+attribute type, so a numeric, table or unterminated element passes
+straight into strlen()/strchr(). blobmsg_check_array() exists in this
+libubox (blobmsg.h) and needs no new include.
+
+Adaptation notes: none - the patch applies verbatim; the hunk sits at
+line 192 instead of 197 (25.12 base 58eb263d) because of unrelated
+changes between the 2023-06-25 and 2026-03-13 snapshots.
+
+Upstream commit:
+https://github.com/openwrt/procd/commit/4384418b5a8e8b5f24f6d70986453259d4d0ad3e
+---
+ hotplug-dispatch.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/hotplug-dispatch.c b/hotplug-dispatch.c
+--- a/hotplug-dispatch.c
++++ b/hotplug-dispatch.c
+@@ -192,7 +192,8 @@
+ 
+ 	blobmsg_parse(hotplug_policy, __HOTPLUG_MAX, tb, blobmsg_data(msg), blobmsg_len(msg));
+ 
+-	if (!tb[HOTPLUG_ENV])
++	if (!tb[HOTPLUG_ENV] ||
++	    blobmsg_check_array(tb[HOTPLUG_ENV], BLOBMSG_TYPE_STRING) < 0)
+ 		return UBUS_STATUS_INVALID_ARGUMENT;
+ 
+ 	tmpenv = environ;

@@ -1,0 +1,87 @@
+From e9c33ebee813ec41021537ec912969db541d8665 Mon Sep 17 00:00:00 2001
+From: Hauke Mehrtens <hauke@hauke-m.de>
+Date: Sun, 13 Dec 2026 00:32:56 +0100
+Subject: [PATCH] hotplug: reject DEVNAME values leaving /dev
+
+The makedev and rm rules in hotplug.json create and delete
+/dev/%DEVNAME%. A DEVNAME with a ".." path component made procd create
+or delete a file outside of /dev as root.
+
+systemd-udevd refuses such device names too. Drop uevents in which
+DEVNAME contains a ".." path component.
+
+Fixes: https://github.com/openwrt/openwrt/security/advisories/GHSA-mj72-jhc6-x82j
+Fixes: 54108c71df64 ("fix hotplug")
+Reported-by: Jussi Kallioniemi (Radiant Bytes)
+Assisted-by: Claude:claude-opus-5-5
+Link: https://github.com/openwrt/procd/pull/79
+Signed-off-by: Hauke Mehrtens <hauke@hauke-m.de>
+---
+Backported to procd 2023-06-25 (OpenWrt 23.05 fork) as part of the
+OpenWrt 25.12.7 security backport series; the same fix was backported
+to the 19.07 fork as patches/002 (report 005). Applies on top of patch
+003.
+
+Upstream advisory: GHSA-mj72-jhc6-x82j (Moderate, CVSS 6.7, CWE-22/346)
+- the makedev and rm rules in hotplug.json create and delete
+/dev/%DEVNAME% verbatim, so a DEVNAME with a ".." path component lets
+a forged uevent create or delete a file outside of /dev as root. This
+fork's package/system/procd/files/hotplug.json has the same rules
+(makedev rules at lines 13, 26, 32, 36 and 40, rm rule at line 64) and
+the uevent parser in plug/hotplug.c matches the pre-fix upstream code,
+so the path-traversal primitive exists here too.
+
+Source: upstream commit e9c33ebee813ec41021537ec912969db541d8665
+("hotplug: reject DEVNAME values leaving /dev"), procd master branch;
+shipped in OpenWrt 25.12.7 via openwrt/openwrt@5299b4c ("procd:
+cherry pick security fixes") as a patch on 2026.03.13~58eb263d (25.12
+series patch 0005).
+
+Adaptation notes (semantics unchanged):
+  - bool is available in plug/hotplug.c via the existing includes
+    (libubox/blob.h, pulled in by <libubox/blobmsg_json.h>);
+  - strstr()/strcmp() are already used in this file;
+  - the ERROR() macro is this fork's ULOG_ERR alias (log.h), same as
+    upstream.
+
+Upstream commit:
+https://github.com/openwrt/procd/commit/e9c33ebee813ec41021537ec912969db541d8665
+---
+ plug/hotplug.c | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+
+diff --git a/plug/hotplug.c b/plug/hotplug.c
+--- a/plug/hotplug.c
++++ b/plug/hotplug.c
+@@ -564,6 +564,19 @@
+ 	free(str);
+ }
+ 
++static bool hotplug_path_has_dotdot(const char *path)
++{
++	const char *s = path;
++
++	while ((s = strstr(s, "..")) != NULL) {
++		if ((s == path || s[-1] == '/') && (s[2] == '\0' || s[2] == '/'))
++			return true;
++		s += 2;
++	}
++
++	return false;
++}
++
+ static void hotplug_handler(struct uloop_fd *u, unsigned int ev)
+ {
+ 	struct sockaddr_nl nls = {};
+@@ -595,6 +608,11 @@
+ 
+ 		if (e) {
+ 			*e = '\0';
++			/* the rules create and delete /dev/%DEVNAME% */
++			if (!strcmp(&buf[i], "DEVNAME") && hotplug_path_has_dotdot(&e[1])) {
++				ERROR("Ignoring uevent with invalid DEVNAME\n");
++				return;
++			}
+ 			blobmsg_add_string(&b, &buf[i], &e[1]);
+ 		}
+ 		i += l;

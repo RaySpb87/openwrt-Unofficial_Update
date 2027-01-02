@@ -1,0 +1,213 @@
+From 3acd9fea61909f76981354b5e2b1e36d21586e07 Mon Sep 17 00:00:00 2001
+From: Hauke Mehrtens <hauke@hauke-m.de>
+Date: Sun, 13 Dec 2026 00:50:42 +0100
+Subject: [PATCH] hotplug-dispatch: only pass known variables to hotplug scripts
+
+hotplug.<subsystem> "call" copies the environment sent by the caller
+into the shell which runs /etc/hotplug.d/<subsystem>/* as root. The
+ubus ACLs grant this method to unprivileged, jailed daemons: the ntp
+user may call hotplug.ntp, the dnsmasq user hotplug.dhcp, hotplug.neigh
+and hotplug.tftp. Only LD_* and PATH were filtered, so such a caller
+could still set every other variable the shell or the OpenWrt shell
+libraries interpret. For example, /etc/hotplug.d/ntp/25-dnsmasqsec from
+the dnsmasq package runs "/etc/init.d/dnsmasq enabled", and
+/etc/rc.common then sources $IPKG_INSTROOT/lib/functions.sh and turns
+on "set -x" when INIT_TRACE is set. The same script calls
+procd_send_signal, which uses jshn.sh, and jshn.sh passes JSON_PREFIX
+to eval.
+
+A denylist cannot cover all of these. Do what systemd does with
+sd_notify() messages from services and accept only the variables which
+are known to be sent. These are ACTION, the variables of dnsmasq's
+dhcp-script.sh (MACADDR, IPADDR, HOSTNAME, TFTP_SIZE, TFTP_ADDR,
+TFTP_PATH and DNSMASQ_*) and of busybox's ntpd-hotplug (stratum,
+offset, freq_drift_ppm and poll_interval); chrony only sends ACTION.
+Everything else is dropped. ntpd-hotplug forwards its whole
+environment, the other variables in it (PWD, SHLVL, ...) are not used
+by any hotplug script. ASYNC=0 is still recognised. The names of
+dropped variables are logged at debug level 2, their values are not.
+
+Check the variable name by its length instead of temporarily replacing
+the '=' in the ubus message with a NUL.
+
+Fixes: https://github.com/openwrt/openwrt/security/advisories/GHSA-prm4-4v9v-r56r
+Fixes: 08938fe1cbc0 ("procd: add hotplug-call dispatcher")
+Reported-by: Koral Ilgun (@koralilgun)
+Reported-by: Travis Baldwin (@w116tjb)
+Assisted-by: Claude:claude-opus-5-5
+Link: https://github.com/openwrt/procd/pull/80
+Signed-off-by: Hauke Mehrtens <hauke@hauke-m.de>
+---
+Backported to procd 2023-06-25 (OpenWrt 23.05 fork) as part of the
+OpenWrt 25.12.7 security backport series.
+
+Upstream advisory: GHSA-prm4-4v9v-r56r (High, CVSS 7.0, CWE-184/454) -
+hotplug_call() copies the caller-supplied env array into the shell
+which runs /etc/hotplug.d/<subsystem>/* as root; the 2023-06-25
+snapshot only rejects LD_* and an exact "PATH" entry, so any caller
+granted a hotplug.* ubus method (default ACLs: dnsmasq user ->
+hotplug.dhcp/neigh/tftp, ntp user -> hotplug.ntp) can set IFS, PS4,
+INIT_TRACE, IPKG_INSTROOT, ... . The in-tree chain is exactly the
+advisory's: /etc/hotplug.d/ntp/25-dnsmasqsec (from
+dnsmasq/files/dnsmasqsec.hotplug) runs "/etc/init.d/dnsmasq enabled",
+/etc/rc.common turns on "set -x" when INIT_TRACE is set, and jshn.sh
+evals JSON_PREFIX. The dispatcher was added in 08938fe1cbc0
+(December 2020) and is present in this snapshot, so 23.05 is affected
+(the 19.07 fork, procd 2020-03-07, predates the dispatcher and is not
+affected - report 005).
+
+Shipped in OpenWrt 25.12.7 via openwrt/openwrt@5299b4c ("procd:
+cherry pick security fixes") as a patch on procd 2026.03.13
+~58eb263d. Depends on patch 001 (4384418b5a8e).
+
+Adaptation notes (rebased, semantics unchanged):
+  - the upstream hunks (@@ -152,23 and @@ -227,28 against the 25.12
+    base) land here at @@ -147,23 and @@ -222,31;
+  - the 2023-06-25 filter only rejects an exact "PATH" entry, while
+    the 25.12 base already rejects "PATH=..." (the earlier
+    CVE-2026-30874 / GHSA-jw28-hxcm-j934 fix). The allowlist
+    replaces the whole filter block, so this backport also closes
+    that PATH bypass;
+  - the 2023-06-25 code additionally rejects empty values ("if
+    (!strlen(++tmp)) continue;"); that check is absent from the 25.12
+    base and from procd master and is dropped together with the
+    filter block - the result matches upstream master's
+    hotplug-dispatch.c exactly (verified against the master file);
+  - the allowlist covers exactly what the in-tree callers send:
+    dnsmasq's dhcp-script.sh (ACTION, MACADDR, IPADDR, HOSTNAME,
+    TFTP_SIZE, TFTP_ADDR, TFTP_PATH, DNSMASQ_*) and busybox's
+    ntpd-hotplug (forwards its whole environment; the script only
+    uses stratum, offset, freq_drift_ppm, poll_interval);
+  - DEBUG() is this fork's log.h macro (23.05 has no P_DEBUG);
+    ARRAY_SIZE comes from <libubox/utils.h> and bool from
+    <stdbool.h>, both already included (procd.h / the file itself);
+    no new includes.
+
+Upstream commit:
+https://github.com/openwrt/procd/commit/3acd9fea61909f76981354b5e2b1e36d21586e07
+---
+ hotplug-dispatch.c |   89 +++++++++++++++++++++++++++++++++++++----------------
+ 1 file changed, 63 insertions(+), 26 deletions(-)
+
+diff --git a/hotplug-dispatch.c b/hotplug-dispatch.c
+--- a/hotplug-dispatch.c
++++ b/hotplug-dispatch.c
+@@ -147,23 +147,64 @@
+ 	return strncmp(k1, k2, (tmp - (char *)k1) + 1);
+ }
+ 
+-/* validate NULL-terminated environment variable name */
+-static int validate_envvarname(const char *envvarname)
++/*
++ * Variables a hotplug.<subsystem> caller may pass to the scripts.
++ *
++ * The scripts run as root, but the ubus ACLs grant these methods to
++ * unprivileged, jailed daemons (ntpd: hotplug.ntp; dnsmasq: hotplug.dhcp,
++ * hotplug.neigh, hotplug.tftp). Accept only the variables these callers
++ * send, so they cannot set anything the shell or the shell libraries
++ * interpret (IFS, PS4, INIT_TRACE, IPKG_INSTROOT, LD_*, PATH, ...).
++ * An entry ending in '*' matches every longer name with that prefix.
++ */
++static const char * const hotplug_env_vars[] = {
++	"ACTION",
++	/* dnsmasq dhcp-script.sh */
++	"MACADDR", "IPADDR", "HOSTNAME",
++	"TFTP_SIZE", "TFTP_ADDR", "TFTP_PATH",
++	"DNSMASQ_*",
++	/* busybox ntpd-hotplug */
++	"stratum", "offset", "freq_drift_ppm", "poll_interval",
++};
++
++static bool hotplug_env_allowed(const char *name, size_t len)
+ {
+-	const char *tmp = envvarname;
++	size_t i;
++
++	for (i = 0; i < ARRAY_SIZE(hotplug_env_vars); i++) {
++		const char *var = hotplug_env_vars[i];
++		size_t vlen = strlen(var);
++
++		if (vlen && var[vlen - 1] == '*') {
++			if (len >= vlen && !strncmp(name, var, vlen - 1))
++				return true;
++		} else if (len == vlen && !strncmp(name, var, len)) {
++			return true;
++		}
++	}
++
++	return false;
++}
++
++/* validate the name of a NAME=value environment variable */
++static bool validate_envvarname(const char *name, size_t len)
++{
++	size_t i;
++
++	if (!len)
++		return false;
+ 
+ 	/* check for illegal characters in env variable name */
+-	while (tmp[0] != '\0') {
+-		if (!((tmp[0] >= 'a' && tmp[0] <= 'z') ||
+-		      (tmp[0] >= 'A' && tmp[0] <= 'Z') ||
+-		      (tmp[0] == '_') ||
++	for (i = 0; i < len; i++) {
++		if (!((name[i] >= 'a' && name[i] <= 'z') ||
++		      (name[i] >= 'A' && name[i] <= 'Z') ||
++		      (name[i] == '_') ||
+ 		      /* allow numbers unless they are at the first character */
+-		      ((tmp != envvarname) && tmp[0] >= '0' && tmp[0] <= '9')))
+-			return EINVAL;
+-		++tmp;
++		      (i && name[i] >= '0' && name[i] <= '9')))
++			return false;
+ 	}
+ 
+-	return 0;
++	return true;
+ }
+ 
+ enum {
+@@ -222,31 +263,27 @@
+ 	/* then adding additional variables from ubus call */
+ 	blobmsg_for_each_attr(cur, tb[HOTPLUG_ENV], rem) {
+ 		char *enve = blobmsg_get_string(cur);
+-		if (!enve)
+-			continue;
+-
+-		if (!strncmp(enve, "LD_", 3))
+-			continue;
++		size_t namelen;
+ 
+-		if (!strcmp(enve, "PATH"))
++		if (!enve)
+ 			continue;
+ 
+-		if (strlen(enve) < 3)
+-			continue;
++		if (!strcmp(enve, "ASYNC=0"))
++			async = false;
+ 
+ 		if (!(tmp = strchr(enve, '=')))
+ 			continue;
+ 
+-		*tmp = '\0';
+-		if (validate_envvarname(enve))
++		namelen = tmp - enve;
++		if (!validate_envvarname(enve, namelen))
+ 			continue;
+-		*tmp = '=';
+ 
+-		if (!strlen(++tmp))
++		/* the name is checked, log it but not the value */
++		if (!hotplug_env_allowed(enve, namelen)) {
++			DEBUG(2, "hotplug.%s: dropping variable %.*s\n",
++			      subsys, (int)namelen, enve);
+ 			continue;
+-
+-		if (!strcmp(enve, "ASYNC=0"))
+-			async = false;
++		}
+ 
+ 		envle = calloc(1, sizeof(struct envlist));
+ 		if (!envle)
