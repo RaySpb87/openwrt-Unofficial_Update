@@ -1,38 +1,38 @@
-# OpenWrt Unofficial Update (19.07.10UU)
+# OpenWrt Unofficial Update
 
 Hello everyone!
 
-OpenWrt is developing rapidly, but there's a downside: old but still perfectly capable devices with limited memory (4/32 and 8/64 MB) often get "left behind". 
-Without updates, with minor bugs and, worst of all, with security vulnerabilities.
+OpenWrt evolves quickly, leaving legacy devices with limited flash/RAM (such as **4/32 MB** and **8/64 MB** models) behind. These older routers remain capable hardware-wise, yet they no longer receive bug fixes or critical security patches.
 
-**Goal of this project:** Experimental life extension for the old-timers! 
-We update the system kernel and key packages to current versions, patching known bugs and critical vulnerabilities.
+**Project Goal:** Experimental life extension for legacy hardware. This fork backports newer kernels and updates core packages to mitigate known vulnerabilities and fix lingering bugs.
 
 ---
 
-### IMPORTANT DISCLAIMER
+### Important Disclaimer
 
-Please read this before using:
+Please read carefully before flashing any firmware from this repository:
 
-1. This is an experiment. Things may not go as planned (up to and including getting a "brick"). Use at your own risk.
-2. I am not a professional programmer or network engineer. An AI agent actively helps me solve complex tasks. We learn and experiment together.
-3. No 100% guarantees. 
-This project cannot guarantee complete elimination of all vulnerabilities or perfect stability, even if packages are updated to the required versions.
-4. Common sense: If you need a guaranteed reliable and secure router for critical tasks — please buy a modern model with official manufacturer support.
+1. **Experimental Nature:** Things can break—including soft-bricking or hard-bricking your router. **Use strictly at your own risk.**
+2. **Hobbyist Effort:** I am not a professional developer or network engineer. An AI assistant helps me navigate complex tasks, and we learn and experiment along the way.
+3. **No Guarantees:** Even with updated packages, this build cannot guarantee complete immunity against all security flaws or rock-solid stability.
+4. **Use Common Sense:** If you need a reliable, secure router for critical infrastructure, please purchase modern hardware with active vendor or upstream support. However, if you enjoy troubleshooting with `logread` and aren't afraid of `sysupgrade`, welcome aboard!
 
-But if you're not afraid to get your hands dirty, enjoy digging through `logread`, and don't fear the word `sysupgrade` — welcome to the club!
+---
+
+### Branches
+
+* **`openwrt-19.07.10UU`** — Unofficial updates and backports based on OpenWrt `19.07.10`.
+* **`openwrt-23.05.6UU`** — Unofficial updates and backports based on OpenWrt `23.05.6`.
+* **`UE_HWNAT`** — Experimental branch focused on enabling Hardware NAT (HWNAT) on the **MT7620** SoC. As of the latest commit, hardware offloading is working—testing and feedback are welcome!
 
 ---
 
 ### Current Status
 
-* **Active branch:** `openwrt-19.07.10UU`
-* **Project is being tested on devices with:
-* **ramips` chipsets:**
-  * **RT5350**
-  * **MT7620**
-* **ath79 chipsets:**
-  * **AR9341**
----
+* **Active Branch:** `openwrt-19.07.10UU`
+* **Tested Target Architectures & SoCs:**
+  * **`ramips`:** RT5350, MT7620
+  * **`ath79`:** AR9341
 
+---
 
